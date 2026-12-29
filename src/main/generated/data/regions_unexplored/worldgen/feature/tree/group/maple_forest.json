@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "regions_unexplored:tree/maple",
+        "placement": []
+      },
+      "weight": 4
+    },
+    {
+      "feature": "regions_unexplored:tree/red_maple",
+      "placement": []
+    },
+    {
+      "feature": "regions_unexplored:tree/big_maple",
+      "placement": []
+    },
+    {
+      "data": {
+        "feature": "regions_unexplored:tree/spruce_tall",
+        "placement": []
+      },
+      "weight": 4
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:shears"
+            }
+          },
+          "modifier": [
+            {
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "regions_unexplored:blue_magnolia_flowers",
+                "state": {
+                  "down": "true"
+                }
+              },
+              "count": 1.0,
+              "type": "minecraft:set_count"
+            },
+            {
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "regions_unexplored:blue_magnolia_flowers",
+                "state": {
+                  "up": "true"
+                }
+              },
+              "count": 1.0,
+              "type": "minecraft:set_count"
+            },
+            {
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "regions_unexplored:blue_magnolia_flowers",
+                "state": {
+                  "north": "true"
+                }
+              },
+              "count": 1.0,
+              "type": "minecraft:set_count"
+            },
+            {
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "regions_unexplored:blue_magnolia_flowers",
+                "state": {
+                  "south": "true"
+                }
+              },
+              "count": 1.0,
+              "type": "minecraft:set_count"
+            },
+            {
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "regions_unexplored:blue_magnolia_flowers",
+                "state": {
+                  "west": "true"
+                }
+              },
+              "count": 1.0,
+              "type": "minecraft:set_count"
+            },
+            {
+              "add": true,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "regions_unexplored:blue_magnolia_flowers",
+                "state": {
+                  "east": "true"
+                }
+              },
+              "count": 1.0,
+              "type": "minecraft:set_count"
+            },
+            {
+              "add": true,
+              "count": -1.0,
+              "type": "minecraft:set_count"
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "regions_unexplored:blue_magnolia_flowers"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "regions_unexplored:blocks/blue_magnolia_flowers"
+}

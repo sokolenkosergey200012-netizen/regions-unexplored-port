@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "regions_unexplored:green_bioshroom_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "regions_unexplored:green_bioshroom_door"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "regions_unexplored:blocks/green_bioshroom_door"
+}

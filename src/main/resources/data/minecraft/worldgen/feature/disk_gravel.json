@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:disk",
+  "half_height": 2,
+  "radius": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 5,
+    "min_inclusive": 2
+  },
+  "state_provider": "minecraft:gravel",
+  "target": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:dirt",
+      "regions_unexplored:peat_dirt",
+      "regions_unexplored:silt_dirt",
+      "minecraft:grass_block",
+      "regions_unexplored:peat_grass_block",
+      "regions_unexplored:silt_grass_block"
+    ]
+  }
+}

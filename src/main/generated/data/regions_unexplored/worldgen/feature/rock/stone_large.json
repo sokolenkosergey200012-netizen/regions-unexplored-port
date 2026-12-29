@@ -1,0 +1,14 @@
+{
+  "type": "regions_unexplored:rock",
+  "blob_count": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 7,
+    "min_inclusive": 4
+  },
+  "blob_offset_xz": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 1,
+    "min_inclusive": -1
+  },
+  "state_provider": "minecraft:stone"
+}

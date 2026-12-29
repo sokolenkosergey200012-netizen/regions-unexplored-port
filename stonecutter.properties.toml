@@ -1,0 +1,21 @@
+# See https://stonecutter.kikugie.dev/wiki/config/properties#centralized-properties
+mod.id = "regions_unexplored"
+mod.name = "Regions Unexplored"
+mod.group = "dev.worldgen.regions.unexplored"
+mod.url = "https://modrinth.com/project/regions-unexplored"
+mod.sources = "https://github.com/Apollounknowndev/RegionsUnexplored"
+mod.description = "A stack of new biomes spread across the Overworld and Nether!"
+mod.version = "0.7.0+beta4-port26.3"
+
+deps.fabric_loader = "0.19.5"
+loomx.loom_version = "1.17-SNAPSHOT"
+
+["26.3"]
+mod.mc_releases = ["26.3"]
+
+[fabric."26.3"]
+mod.mc_compat = "~26.3"
+deps.fabric_api = "0.160.5+26.3"
+deps.mod_menu = "21.0.0-alpha.1"
+deps.apollib = "1.2.4-fabric-26.3"
+deps.lithostitched = "2.0.6-fabric-26.3"

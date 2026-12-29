@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": "regions_unexplored:mycotoxic_grass",
+        "weight": 95
+      },
+      {
+        "data": {
+          "id": "regions_unexplored:yellow_bioshroom",
+          "properties": {
+            "stage": "0"
+          }
+        },
+        "weight": 5
+      }
+    ]
+  }
+}

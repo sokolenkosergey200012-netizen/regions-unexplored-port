@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "regions_unexplored:tree/silver_birch",
+        "placement": []
+      },
+      "weight": 3
+    },
+    {
+      "feature": "regions_unexplored:tree/silver_birch_tall",
+      "placement": []
+    }
+  ]
+}

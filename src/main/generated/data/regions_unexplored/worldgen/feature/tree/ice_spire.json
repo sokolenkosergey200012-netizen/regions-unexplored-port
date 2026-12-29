@@ -1,0 +1,8 @@
+{
+  "type": "regions_unexplored:spire",
+  "branch_provider": "minecraft:blue_ice",
+  "foliage_provider": "minecraft:ice",
+  "minimum_size": 14,
+  "size_variation": 9,
+  "trunk_provider": "minecraft:packed_ice"
+}

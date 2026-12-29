@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "regions_unexplored:tree/oak",
+        "placement": []
+      },
+      "weight": 2
+    },
+    {
+      "feature": "regions_unexplored:tree/big_oak",
+      "placement": []
+    }
+  ]
+}

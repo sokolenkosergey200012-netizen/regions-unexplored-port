@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "regions_unexplored:tree/larch",
+        "placement": []
+      },
+      "weight": 6
+    },
+    {
+      "data": {
+        "feature": "regions_unexplored:tree/larch_pine",
+        "placement": []
+      },
+      "weight": 2
+    },
+    {
+      "feature": "regions_unexplored:tree/birch_aspen",
+      "placement": []
+    },
+    {
+      "feature": "regions_unexplored:tree/oak_bush",
+      "placement": []
+    }
+  ]
+}

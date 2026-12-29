@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "regions_unexplored:tree/palm",
+        "placement": []
+      },
+      "weight": 2
+    },
+    {
+      "feature": "regions_unexplored:tree/tall_palm",
+      "placement": []
+    }
+  ]
+}
