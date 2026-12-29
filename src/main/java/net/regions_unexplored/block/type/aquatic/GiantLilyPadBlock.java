@@ -1,5 +1,6 @@
 package net.regions_unexplored.block.type.aquatic;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,7 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.regions_unexplored.registry.RUBlocks;
 
 public class GiantLilyPadBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<? extends GiantLilyPadBlock> CODEC = simpleCodec(GiantLilyPadBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     
     protected static final VoxelShape NORTH = Block.box(0, 0, 2, 14, 2, 16);
@@ -35,10 +35,6 @@ public class GiantLilyPadBlock extends HorizontalDirectionalBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public ItemStack getCloneItemStack(final LevelReader level, final BlockPos pos, final BlockState state, final boolean includeData) {
@@ -47,7 +43,7 @@ public class GiantLilyPadBlock extends HorizontalDirectionalBlock {
 
     @Override
     public void fallOn(final Level level, final BlockState state, final BlockPos pos, final Entity entity, final double fallDistance) {
-        if(entity.getType() != EntityType.FROG) {
+        if(entity.getType() != EntityTypes.FROG) {
             if (entity.isSuppressingBounce()) {
                 super.fallOn(level, state, pos, entity, fallDistance);
             } else {
@@ -60,7 +56,7 @@ public class GiantLilyPadBlock extends HorizontalDirectionalBlock {
     public void updateEntityMovementAfterFallOn(final BlockGetter level, final Entity entity) {
         Vec3 vec3 = entity.getDeltaMovement();
         if (vec3.y < -0.7D) {
-            if(entity.getType() != EntityType.FROG) {
+            if(entity.getType() != EntityTypes.FROG) {
                 if (entity.isSuppressingBounce()) {
                     super.updateEntityMovementAfterFallOn(level, entity);
                 } else {
@@ -75,7 +71,7 @@ public class GiantLilyPadBlock extends HorizontalDirectionalBlock {
     }
 
     private void bounceUp(Entity entity) {
-        if(entity.getType() != EntityType.FROG) {
+        if(entity.getType() != EntityTypes.FROG) {
             Vec3 vec3 = entity.getDeltaMovement();
             if (vec3.y < 0) {
                 double d0 = entity instanceof LivingEntity ? 1 : 0.8D;

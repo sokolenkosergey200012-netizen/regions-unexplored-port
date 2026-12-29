@@ -1,5 +1,6 @@
 package net.regions_unexplored.block.type.leaves;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -24,13 +25,9 @@ public class BrimwoodLeavesBlock extends LeavesBlock {
     }
 
     private static Boolean ocelotOrParrot(BlockState state, BlockGetter getter, BlockPos pos, EntityType<?> type) {
-        return type == EntityType.OCELOT || type == EntityType.PARROT;
+        return type == EntityTypes.OCELOT || type == EntityTypes.PARROT;
     }
     
-    @Override
-    public MapCodec<? extends LeavesBlock> codec() {
-        return null;
-    }
     
     @Override
     protected void spawnFallingLeavesParticle(Level level, BlockPos blockPos, RandomSource randomSource) {

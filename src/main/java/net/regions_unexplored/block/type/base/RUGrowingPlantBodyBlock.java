@@ -13,11 +13,6 @@ import net.minecraft.world.level.block.GrowingPlantHeadBlock;
 import net.regions_unexplored.block.RUBlockUtils;
 
 public class RUGrowingPlantBodyBlock extends GrowingPlantBodyBlock {
-	public static final MapCodec<? extends RUGrowingPlantBodyBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-		ResourceKey.codec(Registries.BLOCK).fieldOf("head_block").forGetter(b -> b.headBlock),
-		Codec.floatRange(0, 16).fieldOf("width").forGetter(b -> b.width),
-		propertiesCodec()
-	).apply(i, RUGrowingPlantBodyBlock::new));
 	
 	protected final ResourceKey<Block> headBlock;
 	protected final float width;
@@ -28,10 +23,6 @@ public class RUGrowingPlantBodyBlock extends GrowingPlantBodyBlock {
 		this.width = width;
 	}
 	
-	@Override
-	protected MapCodec<? extends RUGrowingPlantBodyBlock> codec() {
-		return CODEC;
-	}
 	
 	@Override
 	protected GrowingPlantHeadBlock getHeadBlock() {

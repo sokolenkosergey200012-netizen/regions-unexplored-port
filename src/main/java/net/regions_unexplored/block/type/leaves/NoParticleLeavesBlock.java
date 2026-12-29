@@ -11,10 +11,6 @@ public class NoParticleLeavesBlock extends LeavesBlock {
 		super(0, properties);
 	}
 	
-	@Override
-	public MapCodec<? extends LeavesBlock> codec() {
-		return null;
-	}
 	
 	@Override
 	protected void spawnFallingLeavesParticle(Level level, BlockPos blockPos, RandomSource randomSource) {

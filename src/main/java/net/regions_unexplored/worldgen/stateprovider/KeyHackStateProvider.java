@@ -10,11 +10,9 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProviderType;
 
-public class KeyHackStateProvider extends BlockStateProvider {
+public class KeyHackStateProvider implements BlockStateProvider {
 	public static final MapCodec<KeyHackStateProvider> CODEC = MapCodec.unit(new KeyHackStateProvider(BlockIds.DIRT));
-	public static final BlockStateProviderType<KeyHackStateProvider> TYPE = new BlockStateProviderType<>(CODEC);
 	private final ResourceKey<Block> block;
 	
 	public KeyHackStateProvider(ResourceKey<Block> block) {
@@ -22,12 +20,12 @@ public class KeyHackStateProvider extends BlockStateProvider {
 	}
 	
 	@Override
-	protected BlockStateProviderType<?> type() {
-		return TYPE;
+	public MapCodec<KeyHackStateProvider> codec() {
+		return CODEC;
 	}
 	
 	@Override
-	public BlockState getState(WorldGenLevel level, RandomSource random, BlockPos pos) {
+	public BlockState getState(net.minecraft.world.level.LevelAccessor level, RandomSource random, BlockPos pos) {
 		return BuiltInRegistries.BLOCK.getValue(this.block).defaultBlockState();
 	}
 }

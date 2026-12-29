@@ -9,7 +9,7 @@ import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.rootplacers.AboveRootPlacement;
 import net.minecraft.world.level.levelgen.feature.rootplacers.RootPlacer;
 import net.minecraft.world.level.levelgen.feature.rootplacers.RootPlacerType;
@@ -24,7 +24,7 @@ public class MagnoliaRootPlacer extends RootPlacer {
 	public static final RootPlacerType<MagnoliaRootPlacer> TYPE = new RootPlacerType<>(CODEC);
 	private static final int MAX_ROOT_LENGTH = 6;
 	
-	public MagnoliaRootPlacer(IntProvider trunkOffsetY, BlockStateProvider rootProvider, Optional<AboveRootPlacement> aboveRootPlacement) {
+	public MagnoliaRootPlacer(IntProvider trunkOffsetY, net.minecraft.core.Holder<BlockStateProvider> rootProvider, Optional<AboveRootPlacement> aboveRootPlacement) {
 		super(trunkOffsetY, rootProvider, aboveRootPlacement);
 	}
 	
@@ -40,7 +40,7 @@ public class MagnoliaRootPlacer extends RootPlacer {
 		final RandomSource random,
 		final BlockPos origin,
 		final BlockPos trunkOrigin,
-		final TreeConfiguration config
+		final TreeFeature config
 	) {
 		Map<BlockPos, UnaryOperator<BlockState>> rootPositions = new HashMap<>();
 		

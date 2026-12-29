@@ -29,10 +29,6 @@ public class RUTintedParticlesLeavesBlock extends LeavesBlock {
         this.tintGetter = getter;
     }
     
-    @Override
-    public MapCodec<? extends LeavesBlock> codec() {
-        return null;
-    }
 
     public static BlockFactory<RUTintedParticlesLeavesBlock> small(TintGetter tint) {
         return p -> new RUTintedParticlesLeavesBlock(p, RUParticleTypes.SMALL_LEAVES, tint, DEFAULT_PARTICLE_CHANCE);

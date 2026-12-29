@@ -53,11 +53,11 @@ public class RandomBranchDecorator extends TreeDecorator {
     }
 
     public static RandomBranchDecorator create(float probability, NaturalSet naturalSet, WoodSet woodSet, int requiredEmptyBlocks) {
-        return create(probability, naturalSet, woodSet, requiredEmptyBlocks, BlockStateProvider.simple(naturalSet.getLeaves()));
+        return create(probability, naturalSet, woodSet, requiredEmptyBlocks, BlockStateProvider.of(naturalSet.getLeaves()));
     }
     
     public static RandomBranchDecorator create(float probability, Block branch, Block log, Block leaves, int requiredEmptyBlocks) {
-        return new RandomBranchDecorator(probability, branch, log, requiredEmptyBlocks, Optional.of(BlockStateProvider.simple(leaves)));
+        return new RandomBranchDecorator(probability, branch, log, requiredEmptyBlocks, Optional.of(BlockStateProvider.of(leaves)));
     }
 
     public static RandomBranchDecorator create(float probability, NaturalSet naturalSet, WoodSet woodSet, int requiredEmptyBlocks, BlockStateProvider leavesProvider) {

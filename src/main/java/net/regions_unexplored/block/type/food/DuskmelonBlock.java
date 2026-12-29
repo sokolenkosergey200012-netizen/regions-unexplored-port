@@ -28,15 +28,10 @@ import net.regions_unexplored.registry.RUItems;
 import net.regions_unexplored.registry.data.RULootTables;
 
 public class DuskmelonBlock extends VegetationBlock implements BonemealableBlock {
-   public static final MapCodec<? extends DuskmelonBlock> CODEC = simpleCodec(DuskmelonBlock::new);
    public static final IntegerProperty AGE = BlockStateProperties.AGE_2;
    private static final VoxelShape SAPLING_SHAPE = RUBlockUtils.column(10, 0, 8);
    private static final VoxelShape MID_GROWTH_SHAPE = RUBlockUtils.column(14, 0, 16);
    
-   @Override
-   protected MapCodec<? extends VegetationBlock> codec() {
-      return CODEC;
-   }
 
    public DuskmelonBlock(Properties properties) {
       super(properties);

@@ -17,7 +17,7 @@ public record PointedRedstoneClusterConfiguration(BlockState baseBlock, BlockSta
     public static final Codec<PointedRedstoneClusterConfiguration> CODEC = RecordCodecBuilder.create(i -> i.group(
         BlockState.CODEC.fieldOf("base_block").forGetter(PointedRedstoneClusterConfiguration::baseBlock),
         BlockState.CODEC.fieldOf("pointed_block").forGetter(PointedRedstoneClusterConfiguration::pointedBlock),
-        RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("replaceable_blocks").forGetter(PointedRedstoneClusterConfiguration::replaceableBlocks),
+        RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("replaceable_blocks").forGetter(PointedRedstoneClusterConfiguration::replaceableBlocks),
         Codec.intRange(1, 512).fieldOf("floor_to_ceiling_search_range").forGetter(PointedRedstoneClusterConfiguration::floorToCeilingSearchRange),
         IntProviders.codec(1, 128).fieldOf("height").forGetter(PointedRedstoneClusterConfiguration::height),
         IntProviders.codec(1, 128).fieldOf("radius").forGetter(PointedRedstoneClusterConfiguration::radius),

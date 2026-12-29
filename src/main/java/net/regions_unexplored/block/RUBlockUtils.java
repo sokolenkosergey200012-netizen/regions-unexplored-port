@@ -1,5 +1,6 @@
 package net.regions_unexplored.block;
 
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -177,7 +178,7 @@ public class RUBlockUtils {
     }
     
     public static Boolean ocelotOrParrot(BlockState state, BlockGetter getter, BlockPos pos, EntityType<?> type) {
-        return (type == EntityType.OCELOT || type == EntityType.PARROT);
+        return (type == EntityTypes.OCELOT || type == EntityTypes.PARROT);
     }
     
     // Shape builders

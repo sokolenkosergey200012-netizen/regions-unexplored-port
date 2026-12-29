@@ -9,18 +9,16 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProviderType;
 import net.regions_unexplored.block.type.base.BonemealableSegmentedBlock;
 
 import java.util.function.Supplier;
 
-public class RandomizedGroundCoverStateProvider extends BlockStateProvider {
+public class RandomizedGroundCoverStateProvider implements BlockStateProvider {
 	public static final MapCodec<RandomizedGroundCoverStateProvider> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 		BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").forGetter(RandomizedGroundCoverStateProvider::block)
 	).apply(i, RandomizedGroundCoverStateProvider::new));
-	public static final BlockStateProviderType<RandomizedGroundCoverStateProvider> TYPE = new BlockStateProviderType<>(CODEC);
 	
 	private final Block block;
 	
@@ -32,8 +30,8 @@ public class RandomizedGroundCoverStateProvider extends BlockStateProvider {
 		this.block = block;
 	}
 	
-	public static SimpleBlockConfiguration asConfig(Supplier<Block> block) {
-		return new SimpleBlockConfiguration(new RandomizedGroundCoverStateProvider(block.get()));
+	public static SimpleBlockFeature asConfig(Supplier<Block> block) {
+		return new SimpleBlockFeature(new RandomizedGroundCoverStateProvider(block.get()));
 	}
 	
 	private Block block() {
@@ -41,12 +39,12 @@ public class RandomizedGroundCoverStateProvider extends BlockStateProvider {
 	}
 	
 	@Override
-	protected BlockStateProviderType<?> type() {
-		return TYPE;
+	public MapCodec<RandomizedGroundCoverStateProvider> codec() {
+		return CODEC;
 	}
 	
 	@Override
-	public BlockState getState(WorldGenLevel level, RandomSource random, BlockPos pos) {
+	public BlockState getState(net.minecraft.world.level.LevelAccessor level, RandomSource random, BlockPos pos) {
 		return this.block.defaultBlockState()
 			.setValue(BonemealableSegmentedBlock.AMOUNT, random.nextIntBetweenInclusive(1, 4))
 			.setValue(BonemealableSegmentedBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random));

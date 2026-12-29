@@ -25,10 +25,6 @@ public class RUUntintedParticlesLeavesBlock extends LeavesBlock {
         return p -> new RUUntintedParticlesLeavesBlock(p, type);
     }
     
-    @Override
-    public MapCodec<? extends LeavesBlock> codec() {
-        return null;
-    }
     
     @Override
     protected void spawnFallingLeavesParticle(Level level, BlockPos pos, RandomSource random) {

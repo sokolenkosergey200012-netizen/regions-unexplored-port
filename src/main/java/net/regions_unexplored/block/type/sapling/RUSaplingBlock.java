@@ -20,10 +20,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.regions_unexplored.block.RUBlockUtils;
 
 public class RUSaplingBlock extends VegetationBlock implements BonemealableBlock {
-    public static final MapCodec<RUSaplingBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-        RUTreeGrower.CODEC.fieldOf("tree").forGetter(b -> b.treeGrower), 
-        propertiesCodec()
-    ).apply(i, RUSaplingBlock::new));
     
     protected final RUTreeGrower treeGrower;
     public static final IntegerProperty STAGE = BlockStateProperties.STAGE;
@@ -55,10 +51,6 @@ public class RUSaplingBlock extends VegetationBlock implements BonemealableBlock
         }
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {

@@ -59,7 +59,7 @@ public class GroupBranchDecorator extends TreeDecorator {
     }
 
     public static GroupBranchDecorator create(float probability, NaturalSet naturalSet, WoodSet woodSet, int topOffset) {
-        return create(probability, naturalSet, woodSet, topOffset, BlockStateProvider.simple(naturalSet.getLeaves()));
+        return create(probability, naturalSet, woodSet, topOffset, BlockStateProvider.of(naturalSet.getLeaves()));
     }
 
     public static GroupBranchDecorator create(float probability, NaturalSet naturalSet, WoodSet woodSet, int topOffset, BlockStateProvider leavesProvider) {

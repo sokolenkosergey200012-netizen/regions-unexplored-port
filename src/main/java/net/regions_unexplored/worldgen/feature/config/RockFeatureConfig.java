@@ -15,7 +15,7 @@ public record RockFeatureConfig(BlockStateProvider stateProvider, IntProvider bl
     ).apply(i, RockFeatureConfig::new));
 
     public static RockFeatureConfig create(Block block) {
-        return create(BlockStateProvider.simple(block));
+        return create(BlockStateProvider.of(block));
     }
     
     public static RockFeatureConfig create(BlockStateProvider stateProvider) {
@@ -23,7 +23,7 @@ public record RockFeatureConfig(BlockStateProvider stateProvider, IntProvider bl
     }
 
     public static RockFeatureConfig createLarge(Block block) {
-        return createLarge(BlockStateProvider.simple(block));
+        return createLarge(BlockStateProvider.of(block));
     }
     
     public static RockFeatureConfig createLarge(BlockStateProvider stateProvider) {

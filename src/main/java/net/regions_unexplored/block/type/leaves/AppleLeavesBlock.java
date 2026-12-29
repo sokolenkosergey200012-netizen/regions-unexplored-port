@@ -32,7 +32,7 @@ import net.regions_unexplored.registry.RUBlocks;
 import net.regions_unexplored.registry.RUParticleTypes;
 import net.regions_unexplored.registry.data.RULootTables;
 
-import static net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.simple;
+import static net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.of;
 
 public class AppleLeavesBlock extends RUTintedParticlesLeavesBlock implements BonemealableBlock{
     public static final int MAX_AGE = 4;

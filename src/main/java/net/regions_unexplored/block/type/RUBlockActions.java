@@ -39,8 +39,8 @@ public class RUBlockActions {
             BlockState testState = level.getBlockState(testPos);
             if (testState.is(grass.getBlock()) && random.nextInt(10) == 0) {
                 BonemealableBlock bonemealableBlock = (BonemealableBlock)grass.getBlock();
-                if (bonemealableBlock.isValidBonemealTarget(level, testPos, testState)) {
-                    bonemealableBlock.performBonemeal(level, random, testPos, testState);
+                if (bonemealableBlock.isValidBonemealTarget(level, testPos, testState, net.minecraft.world.level.block.BonemealSource.INTERACTION)) {
+                    bonemealableBlock.performBonemeal(level, random, testPos, testState, net.minecraft.world.level.block.BonemealSource.INTERACTION);
                 }
             }
             

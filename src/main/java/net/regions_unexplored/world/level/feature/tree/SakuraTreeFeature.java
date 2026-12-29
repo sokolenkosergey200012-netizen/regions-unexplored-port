@@ -1,5 +1,6 @@
 package net.regions_unexplored.world.level.feature.tree;
 
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import com.mojang.serialization.Codec;
 import net.regions_unexplored.registry.tag.RUBlockTags;
 import net.minecraft.core.BlockPos;
@@ -704,7 +705,7 @@ public class SakuraTreeFeature extends LegacyFeature<RUTreeConfiguration> {
         int chance = random.nextInt(20);
         if(level.getBlockState(pos).isAir()&&chance==0){
             level.setBlock(pos, Blocks.BEE_NEST.defaultBlockState().setValue(BeehiveBlock.FACING, direction), 2);
-            level.getBlockEntity(pos, BlockEntityType.BEEHIVE).ifPresent((addBee) -> {
+            level.getBlockEntity(pos, BlockEntityTypes.BEEHIVE).ifPresent((addBee) -> {
                 int j = 2 + random.nextInt(2);
                 for(int k = 0; k < j; ++k) {
                     addBee.storeBee(BeehiveBlockEntity.Occupant.create(k));

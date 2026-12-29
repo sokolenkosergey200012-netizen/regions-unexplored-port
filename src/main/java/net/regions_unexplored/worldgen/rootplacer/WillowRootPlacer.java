@@ -17,7 +17,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.rootplacers.AboveRootPlacement;
 import net.minecraft.world.level.levelgen.feature.rootplacers.RootPlacer;
 import net.minecraft.world.level.levelgen.feature.rootplacers.RootPlacerType;
@@ -41,7 +41,7 @@ public class WillowRootPlacer extends RootPlacer {
 	private final IntProvider height;
 	private final float chance;
 	
-	public WillowRootPlacer(IntProvider height, float chance, BlockStateProvider rootProvider, Optional<AboveRootPlacement> aboveRootPlacement) {
+	public WillowRootPlacer(IntProvider height, float chance, net.minecraft.core.Holder<BlockStateProvider> rootProvider, Optional<AboveRootPlacement> aboveRootPlacement) {
 		super(ConstantInt.ZERO, rootProvider, aboveRootPlacement);
 		this.height = height;
 		this.chance = chance;
@@ -52,7 +52,7 @@ public class WillowRootPlacer extends RootPlacer {
 	}
 	
 	public static Optional<RootPlacer> create(Block block, float chance) {
-		return Optional.of(new WillowRootPlacer(UniformInt.of(2, 3), chance, BlockStateProvider.simple(block), Optional.empty()));
+		return Optional.of(new WillowRootPlacer(UniformInt.of(2, 3), chance, BlockStateProvider.holderOf(block), Optional.empty()));
 	}
 	
 	@Override
@@ -67,7 +67,7 @@ public class WillowRootPlacer extends RootPlacer {
 		final RandomSource random,
 		final BlockPos origin,
 		final BlockPos trunkOrigin,
-		final TreeConfiguration config
+		final TreeFeature config
 	) {
 		if (random.forkPositional().at(trunkOrigin).nextFloat() > this.chance) return true;
 		

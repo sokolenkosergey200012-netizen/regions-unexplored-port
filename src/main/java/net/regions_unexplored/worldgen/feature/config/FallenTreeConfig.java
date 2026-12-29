@@ -20,7 +20,7 @@ public record FallenTreeConfig(BlockStateProvider trunkProvider, IntProvider log
 	public static final List<TreeDecorator> DEFAULT_LOG_DECORATORS = List.of(
 		new AttachedToLogsDecorator(
 			0.2f,
-			BlockStateProvider.simple(Blocks.MOSS_CARPET),
+			BlockStateProvider.of(Blocks.MOSS_CARPET),
 			List.of(Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST),
 			true
 		),
@@ -40,10 +40,10 @@ public record FallenTreeConfig(BlockStateProvider trunkProvider, IntProvider log
 	).apply(i, FallenTreeConfig::new));
 	
 	public static FallenTreeConfig of(BlockState trunk, int minLength, int maxLength) {
-		return new FallenTreeConfig(BlockStateProvider.simple(trunk), UniformInt.of(minLength, maxLength), List.of(), DEFAULT_LOG_DECORATORS);
+		return new FallenTreeConfig(BlockStateProvider.of(trunk), UniformInt.of(minLength, maxLength), List.of(), DEFAULT_LOG_DECORATORS);
 	}
 	
 	public static FallenTreeConfig of(BlockState trunk, int minLength, int maxLength, List<TreeDecorator> logDecorators) {
-		return new FallenTreeConfig(BlockStateProvider.simple(trunk), UniformInt.of(minLength, maxLength), List.of(), logDecorators);
+		return new FallenTreeConfig(BlockStateProvider.of(trunk), UniformInt.of(minLength, maxLength), List.of(), logDecorators);
 	}
 }

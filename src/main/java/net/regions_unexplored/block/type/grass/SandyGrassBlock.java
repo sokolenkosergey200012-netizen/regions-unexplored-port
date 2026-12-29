@@ -27,10 +27,6 @@ public class SandyGrassBlock extends VegetationBlock implements BonemealableBloc
         this.tallGrassKey = tallGrassKey;
     }
     
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return null;
-    }
     
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {

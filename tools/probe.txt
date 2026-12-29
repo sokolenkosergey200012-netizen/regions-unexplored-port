@@ -1,11 +1,1 @@
-net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateProvider
-net.minecraft.world.level.levelgen.synth.Noise
-net.minecraft.references.BlockIds
-net.minecraft.references.BlockItemIds
-net.minecraft.world.level.block.Blocks
-net.minecraft.world.entity.EntityTypes
-net.minecraft.world.level.block.entity.BlockEntityTypes
-net.minecraft.world.item.component.BlockTransformers
-net.minecraft.world.item.component.Compostable
-net.minecraft.world.item.component.CookingFuel
-net.minecraft.world.level.block.ColorCollection
+LIST
