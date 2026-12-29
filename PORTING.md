@@ -17,3 +17,14 @@
 
 ## Збірка
 Потрібна Java 25: `./gradlew buildAndCollect` (Windows: `gradlew.bat buildAndCollect`).
+
+## Стан на 29.12.2026
+- Помилок компіляції: 1070 -> 384 (datagen виключено; список може ще зрости).
+- Додано `compat/` (старі feature поверх нового інтерфейсу Feature) і `tools/migrate.py`.
+- API 26.3 дивитися так: вписати класи в `tools/probe.txt`, запушити, прочитати лог workflow `probe`.
+
+### Наступні кроки
+1. `TreeConfiguration` -> `TreeFeature` у placers; новий конструктор `TreeGrower` (name, trees, mega, flowers, shortest).
+2. Блоки: `simpleCodec`, конструктори листя, `EntityTypes`/`BlockEntityTypes`, стрипінг (`BlockTransformers`).
+3. State providers реєструються як MapCodec у `BLOCK_STATE_PROVIDER_TYPE`.
+4. Surface rules -> material rules (+ JSON).
