@@ -1,1 +1,7 @@
-LIST
+net.minecraft.world.level.levelgen.feature.Feature
+net.minecraft.world.level.levelgen.feature.SimpleBlockFeature
+net.minecraft.world.level.levelgen.feature.BlockBlobFeature
+net.minecraft.world.level.block.BonemealableBlock
+net.minecraft.world.level.material.PushReaction
+net.minecraft.world.level.block.state.properties.SpeleothemThickness
+net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider
