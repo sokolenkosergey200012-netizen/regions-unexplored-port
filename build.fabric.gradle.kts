@@ -125,3 +125,14 @@ tasks {
         into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
     }
 }
+
+tasks.withType<JavaCompile>().configureEach {
+    options.compilerArgs.addAll(listOf("-Xmaxerrs", "20000"))
+}
+
+// Port helper: writes the compile classpath to a file for tools/probe.sh
+tasks.register("dumpClasspath") {
+    val cp = sourceSets.main.get().compileClasspath
+    val out = layout.buildDirectory.file("classpath.txt")
+    doLast { out.get().asFile.apply { parentFile.mkdirs() }.writeText(cp.files.joinToString("\n")) }
+}

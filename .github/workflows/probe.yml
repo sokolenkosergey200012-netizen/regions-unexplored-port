@@ -1,0 +1,14 @@
+name: probe
+on:
+  push:
+    paths: [tools/probe.txt]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 25}
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew && bash tools/probe.sh
