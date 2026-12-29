@@ -11,14 +11,14 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
 import net.regions_unexplored.config.RUConfigHandler;
 import net.regions_unexplored.world.level.feature.configuration.RUTreeConfiguration;
 
 import java.util.Random;
 
-public class SmallOakTreeFeature extends Feature<RUTreeConfiguration> {
+public class SmallOakTreeFeature extends LegacyFeature<RUTreeConfiguration> {
 
     public SmallOakTreeFeature(Codec<RUTreeConfiguration> codec) {
         super(codec);

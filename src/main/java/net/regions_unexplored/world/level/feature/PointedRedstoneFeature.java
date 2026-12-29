@@ -5,14 +5,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
 import net.regions_unexplored.world.level.feature.configuration.PointedRedstoneConfiguration;
 import net.regions_unexplored.world.level.feature.configuration.PointedRedstoneUtils;
 
 import java.util.Optional;
 
-public class PointedRedstoneFeature extends Feature<PointedRedstoneConfiguration> {
+public class PointedRedstoneFeature extends LegacyFeature<PointedRedstoneConfiguration> {
     public PointedRedstoneFeature(Codec<PointedRedstoneConfiguration> codec) {
         super(codec);
     }

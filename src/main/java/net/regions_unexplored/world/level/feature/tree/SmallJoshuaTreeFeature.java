@@ -11,15 +11,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
 import net.regions_unexplored.registry.RUBlocks;
 import net.regions_unexplored.block.type.leaves.JoshuaLeavesBlock;
 import net.regions_unexplored.world.level.feature.configuration.RUTreeConfiguration;
 
 import java.util.Random;
 
-public class SmallJoshuaTreeFeature extends Feature<RUTreeConfiguration> {
+public class SmallJoshuaTreeFeature extends LegacyFeature<RUTreeConfiguration> {
 
     public SmallJoshuaTreeFeature(Codec<RUTreeConfiguration> codec) {
         super(codec);

@@ -2,7 +2,7 @@ package net.regions_unexplored.world.level.feature.configuration;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.regions_unexplored.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 public class HyacinthStockConfiguration implements FeatureConfiguration {

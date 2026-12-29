@@ -4,16 +4,16 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
+import net.regions_unexplored.compat.NoneFeatureConfiguration;
 import net.regions_unexplored.registry.RUBlocks;
 import net.regions_unexplored.block.type.cave.HangingPrismariteBlock;
 import net.regions_unexplored.block.properties.type.HangingPrismariteShape;
 
 import java.util.Random;
 
-public class HangingPrismariteFeature extends Feature<NoneFeatureConfiguration> {
+public class HangingPrismariteFeature extends LegacyFeature<NoneFeatureConfiguration> {
 
     public HangingPrismariteFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);

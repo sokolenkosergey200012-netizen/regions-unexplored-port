@@ -86,7 +86,7 @@ public class HangingVinesBlock extends Block implements BonemealableBlock {
 	}
 	
 	@Override
-	public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state) {
+	public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		BlockPos growPos = this.getTip(level, pos).below();
 		return this.canGrowInto(level.getBlockState(growPos)) && !level.isOutsideBuildHeight(growPos);
 	}
@@ -108,12 +108,12 @@ public class HangingVinesBlock extends Block implements BonemealableBlock {
 	}
 	
 	@Override
-	public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state) {
+	public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		return true;
 	}
 	
 	@Override
-	public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state) {
+	public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		BlockPos tipPos = this.getTip(level, pos).below();
 		if (this.canGrowInto(level.getBlockState(tipPos))) {
 			level.setBlockAndUpdate(tipPos, state.setValue(TIP, true));

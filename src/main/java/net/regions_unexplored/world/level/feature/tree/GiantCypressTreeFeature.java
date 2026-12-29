@@ -13,8 +13,8 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
 import net.regions_unexplored.block.type.base.RUGrowingPlantHeadBlock;
 import net.regions_unexplored.config.RUConfigHandler;
 import net.regions_unexplored.registry.RUBlocks;
@@ -22,7 +22,7 @@ import net.regions_unexplored.world.level.feature.configuration.RUTreeConfigurat
 
 import java.util.Random;
 
-public class GiantCypressTreeFeature extends Feature<RUTreeConfiguration> {
+public class GiantCypressTreeFeature extends LegacyFeature<RUTreeConfiguration> {
 
     public GiantCypressTreeFeature(Codec<RUTreeConfiguration> codec) {
         super(codec);

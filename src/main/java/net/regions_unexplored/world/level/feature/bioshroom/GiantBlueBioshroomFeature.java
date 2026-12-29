@@ -9,14 +9,14 @@ import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
 import net.regions_unexplored.registry.RUBlocks;
 import net.regions_unexplored.world.level.feature.configuration.GiantBioshroomConfiguration;
 
 import java.util.Random;
 
-public class GiantBlueBioshroomFeature extends Feature<GiantBioshroomConfiguration> {
+public class GiantBlueBioshroomFeature extends LegacyFeature<GiantBioshroomConfiguration> {
 
     public GiantBlueBioshroomFeature(Codec<GiantBioshroomConfiguration> codec) {
         super(codec);

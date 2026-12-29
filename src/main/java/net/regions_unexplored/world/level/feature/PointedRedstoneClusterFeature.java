@@ -13,8 +13,8 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Column;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
 import net.regions_unexplored.registry.RUBlocks;
 import net.regions_unexplored.world.level.feature.configuration.PointedRedstoneClusterConfiguration;
 import net.regions_unexplored.world.level.feature.configuration.PointedRedstoneUtils;
@@ -22,7 +22,7 @@ import net.regions_unexplored.world.level.feature.configuration.PointedRedstoneU
 import java.util.Optional;
 import java.util.OptionalInt;
 
-public class PointedRedstoneClusterFeature extends Feature<PointedRedstoneClusterConfiguration> {
+public class PointedRedstoneClusterFeature extends LegacyFeature<PointedRedstoneClusterConfiguration> {
     public PointedRedstoneClusterFeature(Codec<PointedRedstoneClusterConfiguration> codec) {
         super(codec);
     }

@@ -2,7 +2,7 @@ package net.regions_unexplored.world.level.feature.configuration;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.regions_unexplored.compat.FeatureConfiguration;
 
 public class PointedRedstoneConfiguration implements FeatureConfiguration {
     public static final Codec<PointedRedstoneConfiguration> CODEC = RecordCodecBuilder.create((p_191286_) -> {

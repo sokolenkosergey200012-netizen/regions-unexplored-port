@@ -8,14 +8,14 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
+import net.regions_unexplored.compat.NoneFeatureConfiguration;
 import net.regions_unexplored.registry.RUBlocks;
 
 import java.util.Random;
 
-public class MarshFeature extends Feature<NoneFeatureConfiguration> {
+public class MarshFeature extends LegacyFeature<NoneFeatureConfiguration> {
     public MarshFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }

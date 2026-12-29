@@ -5,7 +5,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.regions_unexplored.module.platform.Registrar;
-import net.regions_unexplored.worldgen.foliageplacer.*;
 
 import java.util.function.Supplier;
 

@@ -9,13 +9,13 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
 import net.minecraft.world.level.material.Fluids;
 import net.regions_unexplored.registry.RUBlocks;
 import net.regions_unexplored.world.level.feature.configuration.SeaRockConfiguration;
 
-public class SeaRockFeature extends Feature<SeaRockConfiguration> {
+public class SeaRockFeature extends LegacyFeature<SeaRockConfiguration> {
         public SeaRockFeature(Codec<SeaRockConfiguration> p_66017_) {
             super(p_66017_);
         }

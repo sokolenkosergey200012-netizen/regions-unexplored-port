@@ -7,11 +7,11 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.WeightedListInt;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
 import net.regions_unexplored.worldgen.feature.config.RockFeatureConfig;
 
-public class RURockFeature extends Feature<RockFeatureConfig> {
+public class RURockFeature extends LegacyFeature<RockFeatureConfig> {
     public static final IntProvider BLOB_Y_OFFSET = new WeightedListInt(WeightedList.<IntProvider>builder()
         .add(ConstantInt.of(-1), 3)
         .add(ConstantInt.of(0),  3)

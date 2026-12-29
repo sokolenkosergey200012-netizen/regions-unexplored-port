@@ -1,12 +1,12 @@
 package net.regions_unexplored.world.level.feature;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
+import net.regions_unexplored.compat.NoneFeatureConfiguration;
 import net.regions_unexplored.block.type.aquatic.GiantLilyPadBlock;
 
-public class GiantLilyPadFeature extends Feature<NoneFeatureConfiguration> {
+public class GiantLilyPadFeature extends LegacyFeature<NoneFeatureConfiguration> {
     public GiantLilyPadFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }

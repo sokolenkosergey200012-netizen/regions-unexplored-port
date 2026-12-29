@@ -22,17 +22,17 @@ public class BonemealableSegmentedBlock extends SegmentedBlock implements Boneme
    }
    
    @Override
-   public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state) {
+   public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state, net.minecraft.world.level.block.BonemealSource source) {
       return true;
    }
    
    @Override
-   public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state) {
+   public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state, net.minecraft.world.level.block.BonemealSource source) {
       return true;
    }
    
    @Override
-   public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state) {
+   public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state, net.minecraft.world.level.block.BonemealSource source) {
       int currentAmount = state.getValue(AMOUNT);
       if (currentAmount < 4) {
          level.setBlock(pos, state.setValue(AMOUNT, currentAmount + 1), 2);

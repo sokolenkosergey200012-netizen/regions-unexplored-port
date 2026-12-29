@@ -29,7 +29,7 @@ public class FloweringLilyPadBlock extends LilyPadBlock implements BonemealableB
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         BlockPos belowPos = pos.below();
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             if (
@@ -48,12 +48,12 @@ public class FloweringLilyPadBlock extends LilyPadBlock implements BonemealableB
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         GiantLilyPadBlock.tryPlace(level, pos, random);
     }
 }

@@ -2,7 +2,7 @@ package net.regions_unexplored.block.sapling;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.grower.TreeGrower;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.regions_unexplored.block.type.sapling.RUTreeGrower;
 import net.regions_unexplored.block.type.sapling.RUTreeGrower.Entry;
 
@@ -67,15 +67,15 @@ public interface RUTreeGrowers {
     
     static TreeGrower create(
         final String name,
-        final ResourceKey<ConfiguredFeature<?, ?>> tree
+        final ResourceKey<Feature> tree
     ) {
         return new TreeGrower(name, 0.0f, Optional.empty(), Optional.empty(), Optional.of(tree), Optional.empty(), Optional.empty(), Optional.empty());
     }
     
     static TreeGrower create(
         final String name,
-        final ResourceKey<ConfiguredFeature<?, ?>> tree,
-        final ResourceKey<ConfiguredFeature<?, ?>> secondaryTree
+        final ResourceKey<Feature> tree,
+        final ResourceKey<Feature> secondaryTree
     ) {
         return create(name, 0.1f, tree, secondaryTree);
     }
@@ -83,8 +83,8 @@ public interface RUTreeGrowers {
     static TreeGrower create(
         final String name,
         float secondaryChance,
-        final ResourceKey<ConfiguredFeature<?, ?>> tree,
-        final ResourceKey<ConfiguredFeature<?, ?>> secondaryTree
+        final ResourceKey<Feature> tree,
+        final ResourceKey<Feature> secondaryTree
     ) {
         return new TreeGrower(name, secondaryChance, Optional.empty(), Optional.empty(), Optional.of(tree), Optional.of(secondaryTree), Optional.empty(), Optional.empty());
     }

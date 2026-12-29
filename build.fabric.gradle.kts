@@ -136,3 +136,8 @@ tasks.register("dumpClasspath") {
     val out = layout.buildDirectory.file("classpath.txt")
     doLast { out.get().asFile.apply { parentFile.mkdirs() }.writeText(cp.files.joinToString("\n")) }
 }
+
+// Datagen is not needed at runtime and is not ported yet; the JSON it produced is committed.
+sourceSets.main {
+    java.exclude("net/regions_unexplored/datagen/**")
+}

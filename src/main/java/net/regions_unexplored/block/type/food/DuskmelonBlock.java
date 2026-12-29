@@ -107,17 +107,17 @@ public class DuskmelonBlock extends VegetationBlock implements BonemealableBlock
    }
    
    @Override
-   public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+   public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, net.minecraft.world.level.block.BonemealSource source) {
       return blockState.getValue(AGE) < 2;
    }
 
    @Override
-   public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+   public boolean isBonemealSuccess(Level level, RandomSource randomSource, BlockPos blockPos, BlockState blockState, net.minecraft.world.level.block.BonemealSource source) {
       return true;
    }
    
    @Override
-   public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
+   public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, net.minecraft.world.level.block.BonemealSource source) {
       int i = Math.min(3, blockState.getValue(AGE) + 1);
       serverLevel.setBlock(blockPos, blockState.setValue(AGE, i), 2);
    }

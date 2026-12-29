@@ -6,16 +6,16 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
+import net.regions_unexplored.compat.NoneFeatureConfiguration;
 import net.regions_unexplored.block.type.wood.BeardBlock;
 import net.regions_unexplored.registry.RUBlocks;
 import net.regions_unexplored.block.type.leaves.JoshuaLeavesBlock;
 
 import java.util.Random;
 
-public class LargeJoshuaTreeFeature extends Feature<NoneFeatureConfiguration> {
+public class LargeJoshuaTreeFeature extends LegacyFeature<NoneFeatureConfiguration> {
 
     public LargeJoshuaTreeFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);

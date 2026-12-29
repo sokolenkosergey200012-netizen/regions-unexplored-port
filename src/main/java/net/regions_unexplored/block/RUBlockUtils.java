@@ -149,7 +149,7 @@ public class RUBlockUtils {
     }
 
     public static Block leaves(BlockBehaviour.Properties properties, MapColor colour, boolean fireproof, BlockFactory<?> factory) {
-        properties.mapColor(colour).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(RUBlockUtils::ocelotOrParrot).isSuffocating(RUBlockUtils::never).isViewBlocking(RUBlockUtils::never).pushReaction(PushReaction.DESTROY).isRedstoneConductor(RUBlockUtils::never);
+        properties.mapColor(colour).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(RUBlockUtils::ocelotOrParrot).isSuffocating(RUBlockUtils::never).isViewBlocking(RUBlockUtils::never).pushReaction(PushReaction.POPPED).isRedstoneConductor(RUBlockUtils::never);
         if (!fireproof) properties.ignitedByLava();
         return factory.apply(properties);
     }

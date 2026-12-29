@@ -7,12 +7,12 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.ProbabilityFeatureConfiguration;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
+import net.regions_unexplored.compat.ProbabilityFeatureConfiguration;
 import net.regions_unexplored.registry.RUBlocks;
 
-public class HyacinthPlantsFeature extends Feature<ProbabilityFeatureConfiguration> {
+public class HyacinthPlantsFeature extends LegacyFeature<ProbabilityFeatureConfiguration> {
    public HyacinthPlantsFeature(Codec<ProbabilityFeatureConfiguration> p_66768_) {
       super(p_66768_);
    }

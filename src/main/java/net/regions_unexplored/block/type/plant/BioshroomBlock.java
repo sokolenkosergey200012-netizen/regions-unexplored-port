@@ -56,7 +56,7 @@ public class BioshroomBlock extends SaplingBlock implements SuspiciousEffectHold
     }
     
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         return level.getBlockState(pos.below()).is(RUBlockTags.BIOSHROOM_GROW_BLOCK);
     }
 

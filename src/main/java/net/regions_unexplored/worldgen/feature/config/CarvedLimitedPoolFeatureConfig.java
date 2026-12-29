@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.regions_unexplored.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 public record CarvedLimitedPoolFeatureConfig(int depth, IntProvider slopeDepth, BlockPredicate pool, BlockPredicate wall, BlockStateProvider slope, BlockStateProvider slopeTop) implements FeatureConfiguration {

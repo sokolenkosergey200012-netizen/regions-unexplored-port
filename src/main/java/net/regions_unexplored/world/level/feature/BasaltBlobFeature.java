@@ -12,15 +12,15 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.ColumnFeatureConfiguration;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
+import net.regions_unexplored.compat.ColumnFeatureConfiguration;
 import net.regions_unexplored.registry.RUBlocks;
 import net.regions_unexplored.registry.tag.*;
 
 import java.util.function.Supplier;
 
-public class BasaltBlobFeature extends Feature<ColumnFeatureConfiguration> {
+public class BasaltBlobFeature extends LegacyFeature<ColumnFeatureConfiguration> {
     private static final Supplier<ImmutableList<Block>> CANNOT_PLACE_ON = Suppliers.memoize(() ->  ImmutableList.of(
             Blocks.COBBLESTONE,
             Blocks.COBBLESTONE_SLAB,

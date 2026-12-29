@@ -17,17 +17,17 @@ public class PrismossBlock extends Block implements BonemealableBlock {
    }
    
    @Override
-   public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+   public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
       return level.getBlockState(pos.above()).isAir();
    }
    
    @Override
-   public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+   public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
       return true;
    }
 
    @Override
-   public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+   public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
       for (BlockPos offsetPos : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))) {
          BlockState offsetState = level.getBlockState(offsetPos);
          if (random.nextBoolean() || !level.getBlockState(offsetPos.above()).isAir()) continue;

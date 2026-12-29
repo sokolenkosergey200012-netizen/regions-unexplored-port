@@ -124,20 +124,20 @@ public class AppleLeavesBlock extends RUTintedParticlesLeavesBlock implements Bo
         stateBuilder.add(DISTANCE, PERSISTENT, WATERLOGGED, AGE);
     }
 
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean b) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean b, net.minecraft.world.level.block.BonemealSource source) {
         return state.getValue(AGE) < 4;
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, net.minecraft.world.level.block.BonemealSource source) {
         return blockState.getValue(AGE) < 4;
     }
 
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         return true;
     }
 
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         int i = Math.min(4, state.getValue(AGE) + 1);
         level.setBlock(pos, state.setValue(AGE, Integer.valueOf(i)), 2);
     }

@@ -6,8 +6,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
 import net.regions_unexplored.worldgen.feature.config.CarvedLimitedPoolFeatureConfig;
 
 
@@ -16,7 +16,7 @@ import net.regions_unexplored.worldgen.feature.config.CarvedLimitedPoolFeatureCo
  * It is a partial reimplementation of Terralith's Yellowstone hot springs, in code form
  * @author VoidsongDragonfly
  */
-public class CarvedLimitedPoolFeature extends Feature<CarvedLimitedPoolFeatureConfig> {
+public class CarvedLimitedPoolFeature extends LegacyFeature<CarvedLimitedPoolFeatureConfig> {
     public CarvedLimitedPoolFeature(Codec<CarvedLimitedPoolFeatureConfig> codec) {
         super(codec);
     }

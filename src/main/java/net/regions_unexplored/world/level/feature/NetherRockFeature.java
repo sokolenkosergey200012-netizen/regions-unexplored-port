@@ -10,14 +10,14 @@ import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
+import net.regions_unexplored.compat.NoneFeatureConfiguration;
 import net.regions_unexplored.registry.RUBlocks;
 
 import java.util.Random;
 
-public class NetherRockFeature extends Feature<NoneFeatureConfiguration> {
+public class NetherRockFeature extends LegacyFeature<NoneFeatureConfiguration> {
 
     public NetherRockFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);

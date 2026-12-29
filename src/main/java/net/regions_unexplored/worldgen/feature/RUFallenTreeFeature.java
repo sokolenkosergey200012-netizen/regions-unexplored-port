@@ -7,8 +7,8 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.regions_unexplored.compat.LegacyFeature;
+import net.regions_unexplored.compat.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.regions_unexplored.worldgen.feature.config.FallenTreeConfig;
@@ -19,7 +19,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 
-public class RUFallenTreeFeature extends Feature<FallenTreeConfig> {
+public class RUFallenTreeFeature extends LegacyFeature<FallenTreeConfig> {
 	
 	public RUFallenTreeFeature() {
 		super(FallenTreeConfig.CODEC);

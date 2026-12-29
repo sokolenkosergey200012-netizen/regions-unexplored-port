@@ -3,7 +3,7 @@ package net.regions_unexplored.block.type.dirt;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -96,17 +96,17 @@ public class RUGrassBlock extends SnowyBlock implements BonemealableBlock {
 	}
 	
 	@Override
-	public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state) {
+	public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		return level.getBlockState(pos.above()).isAir() && !level.isOutsideBuildHeight(pos.above());
 	}
 	
 	@Override
-	public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state) {
+	public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		return true;
 	}
 	
 	@Override
-	public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state) {
+	public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		RUBlockActions.performBonemeal(this, level, random, pos, this.bonemealFeature);
 	}
 	
