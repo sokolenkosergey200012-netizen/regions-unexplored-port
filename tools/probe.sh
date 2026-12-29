@@ -8,4 +8,4 @@ if grep -qx LIST tools/probe.txt; then
     case "$j" in *minecraft*|*lithostitched*|*apollib*) [ -f "$j" ] && unzip -Z1 "$j" | grep '\.class$' | grep -v '\$' | sed 's/\.class$//;s/^/CLASS /';; esac
   done < "$CPF" | sort -u
 fi
-grep -v -x LIST tools/probe.txt | grep . | while read -r c; do echo "### $c"; javap -protected -cp "$CP" "$c" 2>&1; done
+grep -v -x LIST tools/probe.txt | grep . | while read -r c; do echo "### $c"; javap -p -cp "$CP" "$c" 2>&1; done
