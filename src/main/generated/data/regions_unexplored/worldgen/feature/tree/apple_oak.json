@@ -62,22 +62,25 @@
         "weight": 29
       },
       {
-        "type": "minecraft:randomized_int",
-        "property": "age",
-        "source": {
-          "id": "regions_unexplored:apple_oak_leaves",
-          "properties": {
-            "age": "0",
-            "distance": "7",
-            "persistent": "false",
-            "waterlogged": "false"
+        "data": {
+          "type": "minecraft:randomized_int",
+          "property": "age",
+          "source": {
+            "id": "regions_unexplored:apple_oak_leaves",
+            "properties": {
+              "age": "0",
+              "distance": "7",
+              "persistent": "false",
+              "waterlogged": "false"
+            }
+          },
+          "values": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 4,
+            "min_inclusive": 2
           }
         },
-        "values": {
-          "type": "minecraft:uniform",
-          "max_inclusive": 4,
-          "min_inclusive": 2
-        }
+        "weight": 1
       }
     ]
   },

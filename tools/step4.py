@@ -26,6 +26,14 @@ def fix(o, providers):
         o['features'] = [e if 'data' in e else {'data': e, 'weight': 1} for e in o['features']]
     if t == 'lithostitched:weighted' and 'entries' in o:
         o['providers'] = o.pop('entries')
+    if t == 'lithostitched:weighted':
+        o['providers'] = [e if 'data' in e else {'data': e, 'weight': 1} for e in o['providers']]
+    seq = lambda v: {'type': 'minecraft:sequence', 'sequence': v} if isinstance(v, list) else v
+    for k in ('then_run', 'material_rule'):
+        if k in o:
+            o[k] = seq(o[k])
+    if t == 'minecraft:sequence':
+        o['sequence'] = [seq(v) for v in o['sequence']]
     if t == 'lithostitched:offset' and 'x_offset' in o:
         o = {'type': 'minecraft:offset', 'x': o['x_offset'], 'y': o['y_offset'], 'z': o['z_offset']}
     if t == 'lithostitched:placed' and 'placement' in o:

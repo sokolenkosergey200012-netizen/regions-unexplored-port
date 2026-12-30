@@ -294,12 +294,15 @@
           }
         ]
       },
-      "then_run": [
-        "regions_unexplored:overworld/caves/redstone_caves",
-        "regions_unexplored:overworld/caves/bioshroom_caves",
-        "regions_unexplored:overworld/caves/ancient_delta",
-        "regions_unexplored:overworld/caves/prismachasm"
-      ]
+      "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          "regions_unexplored:overworld/caves/redstone_caves",
+          "regions_unexplored:overworld/caves/bioshroom_caves",
+          "regions_unexplored:overworld/caves/ancient_delta",
+          "regions_unexplored:overworld/caves/prismachasm"
+        ]
+      }
     },
     {
       "type": "minecraft:condition",
