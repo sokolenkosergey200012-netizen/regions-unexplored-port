@@ -161,6 +161,10 @@ public class RUBlockUtils {
 
 
     //Boolean states
+    public static boolean always(BlockState state, BlockGetter getter, BlockPos pos, net.minecraft.world.phys.AABB box) {
+        return true;
+    }
+
     public static boolean never(BlockState state, BlockGetter getter, BlockPos pos, net.minecraft.world.phys.AABB box) {
         return false;
     }

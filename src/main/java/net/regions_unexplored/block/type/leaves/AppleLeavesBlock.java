@@ -146,7 +146,7 @@ public class AppleLeavesBlock extends RUTintedParticlesLeavesBlock implements Bo
     public static BlockStateProvider createStateProvider(int normalWeight) {
         return LithostitchedStateProviders.weighted(WeightedList.<Holder<BlockStateProvider>>builder()
             .add(BlockStateProvider.holderOf(Blocks.OAK_LEAVES), normalWeight)
-            .add(Holder.direct(new RandomizedIntStateProvider(BlockStateProvider.holderOf(RUBlocks.APPLE_OAK_NATURAL_SET.getLeaves()), AppleLeavesBlock.AGE, UniformInt.of(2, 4))), 1)
+            .add(Holder.direct(new RandomizedIntStateProvider(BlockStateProvider.of(RUBlocks.APPLE_OAK_NATURAL_SET.getLeaves()), AppleLeavesBlock.AGE, UniformInt.of(2, 4))), 1)
         .build());
     }
 }

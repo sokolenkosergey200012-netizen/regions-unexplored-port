@@ -141,7 +141,7 @@ public class BiomeTarget {
 				ParameterBuilder.create()
 				.climateMin(DEPTH, 0.2F)
 				.climateMin(WEIRDNESS, 0)
-				.densityFunctionMax(dfs.getOrThrow(RUDensityFunctions.SPECIAL_CAVE_CELLS), 0.1)
+				.densityFunctionMax(dfs.getOrThrow(RUDensityFunctions.SPECIAL_CAVE_CELLS), 0.1F)
 			);
 		}
 		if (biome.is(RUBiomes.REDSTONE_CAVES)) {
@@ -150,13 +150,13 @@ public class BiomeTarget {
 				ParameterBuilder.create()
 				.climateMin(DEPTH, 0.2F)
 				.climateMax(WEIRDNESS, 0)
-				.densityFunctionMax(dfs.getOrThrow(RUDensityFunctions.SPECIAL_CAVE_CELLS), 0.1)
+				.densityFunctionMax(dfs.getOrThrow(RUDensityFunctions.SPECIAL_CAVE_CELLS), 0.1F)
 			);
 		}
 		if (biome.is(RUBiomes.INFERNO)) {
 			return builder.forcePlacement(
 				biome,
-				ParameterBuilder.create().climateMin(DEPTH, 0.2F).densityFunctionMin(dfs.getOrThrow(RUDensityFunctions.INFERNO_WEIGHT), 0.001)
+				ParameterBuilder.create().climateMin(DEPTH, 0.2F).densityFunctionMin(dfs.getOrThrow(RUDensityFunctions.INFERNO_WEIGHT), 0.001F)
 			);
 		}
 		if (biome.is(RUBiomes.CHALK_CLIFFS)) {
