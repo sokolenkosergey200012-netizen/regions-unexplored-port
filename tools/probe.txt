@@ -1,1 +1,16 @@
-LIST
+net.minecraft.world.level.block.state.BlockBehaviour$Properties
+net.minecraft.world.level.block.state.BlockBehaviour$StateArgumentPredicate
+net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate
+net.minecraft.world.level.block.state.BlockBehaviour$PostProcess
+net.minecraft.world.level.block.LeavesBlock
+net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer
+net.minecraft.world.level.block.FallingParticlesLeavesBlock
+net.minecraft.world.level.block.SeagrassBlock
+net.minecraft.world.item.Items
+net.minecraft.world.item.HangingSignItem
+net.minecraft.client.model.monster.zombie.ZombieModel
+net.minecraft.world.level.Level
+net.minecraft.client.Minecraft
+net.minecraft.world.level.block.entity.SignBlockEntity
+net.minecraft.world.entity.EntityType
+net.minecraft.world.level.block.Block
