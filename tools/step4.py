@@ -44,7 +44,22 @@ def fix(o, providers):
         o['left'], o['right'] = o.pop('argument1'), o.pop('argument2')
     return o
 
+import sys
+sys.path.insert(0, 'tools')
+from convert import cond
+
 changed = 0
+for f in glob.glob('src/main/**/advancement/**/*.json', recursive=True):
+    o = json.load(open(f))
+    new = json.loads(json.dumps(o))
+    for c in new.get('criteria', {}).values():
+        conditions = c.get('conditions', {})
+        for k, v in list(conditions.items()):
+            if isinstance(v, list) and v and all(isinstance(e, dict) and 'condition' in e for e in v):
+                conditions[k] = cond(v)
+    if new != o:
+        json.dump(new, open(f, 'w'), indent=2)
+        changed += 1
 for f in glob.glob('src/main/**/*.json', recursive=True):
     if '/worldgen/' not in f and '/lithostitched/' not in f:
         continue
