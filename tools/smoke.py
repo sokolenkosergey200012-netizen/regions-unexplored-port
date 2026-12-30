@@ -91,12 +91,18 @@ try:
     time.sleep(5)
     for mob in ('sheep', 'villager', 'zombie'):
         print(cmd(f'summon minecraft:{mob} 0 200 0'))
-    cmd('fill -20 99 -20 20 99 20 minecraft:grass_block')
+    print(cmd('gamerule max_block_modifications 200000'))
+    def reset():
+        cmd('fill -20 199 -20 20 199 20 minecraft:grass_block')
+        for y in range(200, 250, 10):
+            cmd(f'fill -20 {y} -20 20 {y+9} 20 minecraft:air')
+    reset()
+    print('FILL', cmd('fill -20 200 -20 20 209 20 minecraft:stone'), cmd('fill -20 200 -20 20 209 20 minecraft:air'))
     features = ids('feature')
     placed = 0
     for f in features:
-        cmd('fill -20 100 -20 20 150 20 minecraft:air')
-        r = cmd(f'place feature regions_unexplored:{f} 0 100 0')
+        reset()
+        r = cmd(f'place feature regions_unexplored:{f} 0 200 0')
         if 'Placed' in r:
             placed += 1
         else:
