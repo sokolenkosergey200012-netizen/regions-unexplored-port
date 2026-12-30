@@ -1,4 +1,10 @@
-net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider
-net.minecraft.world.entity.EntityType
-dev.worldgen.lithostitched.api.worldgen.biomeinjector.ParameterBuilder
-net.minecraft.world.level.block.state.BlockBehaviour$Properties
+net.minecraft.world.level.levelgen.carver.WorldCarver
+net.minecraft.world.level.levelgen.carver.CaveWorldCarver
+net.minecraft.world.entity.ai.goal.EatBlockGoal
+net.minecraft.world.entity.npc.villager.VillagerProfession
+net.minecraft.world.level.block.NetherrackBlock
+net.minecraft.world.level.biome.Biome
+net.minecraft.core.HolderLookup
+net.minecraft.client.gui.screens.CreateBuffetWorldScreen$BiomeList
+net.minecraft.world.level.block.entity.BeaconBlockEntity
+net.minecraft.core.Registry
