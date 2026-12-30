@@ -9,7 +9,6 @@ import dev.worldgen.lithostitched.api.worldgen.biomeinjector.BiomeInjector;
 import dev.worldgen.lithostitched.api.worldgen.biomeinjector.ParameterBuilder;
 import dev.worldgen.lithostitched.api.worldgen.densityfunction.LithostitchedDensityFunctions;
 import dev.worldgen.lithostitched.api.worldgen.modifier.WorldgenModifier;
-import dev.worldgen.lithostitched.api.worldgen.util.NoiseRouterTarget;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.placement.MiscOverworldPlacements;
@@ -24,7 +23,6 @@ import net.regions_unexplored.config.state.common.BiomeTarget;
 import net.regions_unexplored.registry.data.RUBiomes;
 import net.regions_unexplored.registry.data.RUDensityFunctions;
 import net.regions_unexplored.registry.data.RURegions;
-import net.regions_unexplored.world.surface.RUSurfaceRuleBuilder;
 
 public class RULithostitched {
     public static void init() {
@@ -48,7 +46,7 @@ public class RULithostitched {
             var dfs = registries.lookupOrThrow(Registries.DENSITY_FUNCTION);
             consumer.accept(
                 RegionsUnexplored.id("inferno/no_aquifers"),
-                WorldgenModifier.builder().wrapNoiseRouter(Level.OVERWORLD, NoiseRouterTarget.FLUID_LEVEL_FLOODEDNESS, DensityFunctions.rangeChoice(
+                WorldgenModifier.builder().wrapAquifers(Level.OVERWORLD, dev.worldgen.lithostitched.api.worldgen.util.AquiferTarget.FLUID_LEVEL_FLOODEDNESS, DensityFunctions.rangeChoice(
                     dfs.getValueOrThrow(RUDensityFunctions.INFERNO_WEIGHT),
                     0.001,
                     64,

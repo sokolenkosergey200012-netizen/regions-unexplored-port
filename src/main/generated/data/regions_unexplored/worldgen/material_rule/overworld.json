@@ -10,8 +10,8 @@
             "type": "minecraft:above_preliminary_surface"
           },
           {
-            "type": "lithostitched:biome",
-            "biomes": "#regions_unexplored:all_overworld"
+            "type": "minecraft:biome",
+            "biome_is": "#regions_unexplored:all_overworld"
           }
         ]
       },
@@ -30,10 +30,7 @@
             "then_run": {
               "type": "minecraft:sequence",
               "sequence": [
-                {
-                  "type": "lithostitched:reference",
-                  "rules": "regions_unexplored:overworld/swamp"
-                },
+                "regions_unexplored:overworld/swamp",
                 {
                   "type": "minecraft:condition",
                   "if_true": {
@@ -42,10 +39,7 @@
                     "offset": -1,
                     "surface_depth_multiplier": 0
                   },
-                  "then_run": {
-                    "type": "lithostitched:reference",
-                    "rules": "regions_unexplored:overworld/surface"
-                  }
+                  "then_run": "regions_unexplored:overworld/surface"
                 },
                 {
                   "type": "minecraft:condition",
@@ -143,10 +137,7 @@
                     "secondary_depth_range": 0,
                     "surface_type": "floor"
                   },
-                  "then_run": {
-                    "type": "lithostitched:reference",
-                    "rules": "regions_unexplored:overworld/under_surface"
-                  }
+                  "then_run": "regions_unexplored:overworld/under_surface"
                 },
                 {
                   "type": "minecraft:condition",
@@ -160,8 +151,8 @@
                   "then_run": {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "lithostitched:biome",
-                      "biomes": "#regions_unexplored:surface/sand"
+                      "type": "minecraft:biome",
+                      "biome_is": "#regions_unexplored:surface/sand"
                     },
                     "then_run": {
                       "type": "minecraft:block",
@@ -298,20 +289,17 @@
             "surface_type": "floor"
           },
           {
-            "type": "lithostitched:biome",
-            "biomes": "#regions_unexplored:collection/caves"
+            "type": "minecraft:biome",
+            "biome_is": "#regions_unexplored:collection/caves"
           }
         ]
       },
-      "then_run": {
-        "type": "lithostitched:reference",
-        "rules": [
-          "regions_unexplored:overworld/caves/redstone_caves",
-          "regions_unexplored:overworld/caves/bioshroom_caves",
-          "regions_unexplored:overworld/caves/ancient_delta",
-          "regions_unexplored:overworld/caves/prismachasm"
-        ]
-      }
+      "then_run": [
+        "regions_unexplored:overworld/caves/redstone_caves",
+        "regions_unexplored:overworld/caves/bioshroom_caves",
+        "regions_unexplored:overworld/caves/ancient_delta",
+        "regions_unexplored:overworld/caves/prismachasm"
+      ]
     },
     {
       "type": "minecraft:condition",

@@ -1,0 +1,6 @@
+{
+  "type": "lithostitched:set_material_rule",
+  "injection_type": "prepend",
+  "target_rules": "minecraft:nether",
+  "material_rule": "regions_unexplored:nether"
+}

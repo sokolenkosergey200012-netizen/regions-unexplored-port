@@ -1,8 +1,8 @@
 {
   "type": "minecraft:condition",
   "if_true": {
-    "type": "lithostitched:biome",
-    "biomes": "#regions_unexplored:surface/silt"
+    "type": "minecraft:biome",
+    "biome_is": "#regions_unexplored:surface/peat"
   },
   "then_run": {
     "type": "regions_unexplored:config",
@@ -13,7 +13,7 @@
     },
     "on_enabled": {
       "type": "minecraft:block",
-      "result_state": "regions_unexplored:silt_dirt"
+      "result_state": "regions_unexplored:peat_dirt"
     }
   }
 }
