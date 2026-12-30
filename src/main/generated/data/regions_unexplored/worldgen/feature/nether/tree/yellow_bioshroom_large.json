@@ -1,7 +1,11 @@
 {
   "type": "regions_unexplored:giant_yellow_bioshroom",
-  "cap_provider": "regions_unexplored:yellow_bioshroom_block",
-  "glow_block_provider": "regions_unexplored:glowing_yellow_bioshroom_block",
+  "cap_provider": {
+    "id": "regions_unexplored:yellow_bioshroom_block"
+  },
+  "glow_block_provider": {
+    "id": "regions_unexplored:glowing_yellow_bioshroom_block"
+  },
   "minimum_size": 5,
   "size_variation": 4,
   "stem_provider": {

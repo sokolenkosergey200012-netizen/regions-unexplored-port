@@ -12,5 +12,7 @@
       "weight": 1
     }
   ],
-  "fallback": "minecraft:empty"
+  "fallback": {
+    "id": "minecraft:empty"
+  }
 }

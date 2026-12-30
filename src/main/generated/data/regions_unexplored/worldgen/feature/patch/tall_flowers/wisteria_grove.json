@@ -2,16 +2,25 @@
   "type": "minecraft:weighted_random_selector",
   "features": [
     {
-      "feature": "regions_unexplored:patch/tassel",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:patch/tassel",
+        "placement": []
+      },
+      "weight": 1
     },
     {
-      "feature": "regions_unexplored:patch/lilac",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:patch/lilac",
+        "placement": []
+      },
+      "weight": 1
     },
     {
-      "feature": "regions_unexplored:patch/peony",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:patch/peony",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

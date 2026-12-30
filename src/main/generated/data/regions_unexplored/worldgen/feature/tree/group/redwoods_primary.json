@@ -16,8 +16,11 @@
       "weight": 4
     },
     {
-      "feature": "regions_unexplored:tree/redwood_emergent",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/redwood_emergent",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

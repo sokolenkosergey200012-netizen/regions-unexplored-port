@@ -1,8 +1,8 @@
 {
   "type": "minecraft:cache",
-  "argument": {
+  "input": {
     "type": "minecraft:cache",
-    "argument": {
+    "input": {
       "type": "minecraft:clamp",
       "input": {
         "type": "minecraft:range_choice",
@@ -16,11 +16,11 @@
           "max_exclusive": 1,
           "when_in_range": {
             "type": "minecraft:mul",
-            "argument1": 5,
-            "argument2": {
+            "left": 5,
+            "right": {
               "type": "minecraft:add",
-              "argument1": 1,
-              "argument2": {
+              "left": 1,
+              "right": {
                 "type": "lithostitched:shift",
                 "input": {
                   "type": "lithostitched:cellular",

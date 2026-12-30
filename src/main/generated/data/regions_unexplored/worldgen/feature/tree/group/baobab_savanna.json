@@ -9,8 +9,11 @@
       "weight": 2
     },
     {
-      "feature": "regions_unexplored:tree/ultra_baobab",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/ultra_baobab",
+        "placement": []
+      },
+      "weight": 1
     },
     {
       "data": {

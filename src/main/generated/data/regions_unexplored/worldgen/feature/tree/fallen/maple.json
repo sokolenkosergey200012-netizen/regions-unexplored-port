@@ -3,7 +3,9 @@
   "log_decorators": [
     {
       "type": "regions_unexplored:attached_to_logs",
-      "block_provider": "minecraft:moss_carpet",
+      "block_provider": {
+        "id": "minecraft:moss_carpet"
+      },
       "check_all_directions": true,
       "directions": [
         "up",

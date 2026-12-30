@@ -2,8 +2,11 @@
   "type": "minecraft:weighted_random_selector",
   "features": [
     {
-      "feature": "regions_unexplored:tree/oak_with_branch",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/oak_with_branch",
+        "placement": []
+      },
+      "weight": 1
     },
     {
       "data": {

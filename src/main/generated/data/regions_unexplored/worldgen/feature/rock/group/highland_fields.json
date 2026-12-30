@@ -2,8 +2,11 @@
   "type": "minecraft:weighted_random_selector",
   "features": [
     {
-      "feature": "regions_unexplored:rock/cobblestone",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:rock/cobblestone",
+        "placement": []
+      },
+      "weight": 1
     },
     {
       "data": {

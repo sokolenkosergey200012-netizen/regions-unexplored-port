@@ -5,7 +5,9 @@
     "type": "minecraft:matching_blocks",
     "blocks": "minecraft:mud"
   },
-  "slope": "minecraft:dirt",
+  "slope": {
+    "id": "minecraft:dirt"
+  },
   "slopeTop": {
     "id": "minecraft:grass_block",
     "properties": {

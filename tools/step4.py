@@ -1,0 +1,44 @@
+"""Second data pass: fixes the 26.3 formats that the first converter missed (found by booting a server)."""
+import glob, json, os
+
+vanilla = {'minecraft:' + os.path.basename(f)[:-5]
+           for f in glob.glob('/home/claude/v263/data/minecraft/worldgen/block_state_provider/*.json')}
+PROVIDERS = {'to_place', 'trunk_provider', 'foliage_provider', 'below_trunk_provider', 'cap_provider', 'stem_provider',
+             'glow_block_provider', 'state_provider', 'block_state_provider', 'provider', 'block_provider',
+             'secondary_provider', 'branch_provider', 'root_provider', 'stock_provider', 'slope', 'slopeTop',
+             'fallback', 'then'}
+
+def fix(o):
+    if isinstance(o, list):
+        return [fix(v) for v in o]
+    if not isinstance(o, dict):
+        return o
+    o = {k: fix(v) for k, v in o.items()}
+    t = o.get('type')
+    if t == 'minecraft:tree' and 'dirt_provider' in o:
+        o['below_trunk_provider'] = o.pop('dirt_provider')
+        o.pop('force_dirt', None)
+    for k in list(o):
+        v = o[k]
+        if k in PROVIDERS and isinstance(v, str) and ':' in v and not v.startswith('#') and v not in vanilla:
+            o[k] = {'id': v}
+    if t == 'minecraft:weighted_random_selector':
+        o['features'] = [e if 'data' in e else {'data': e, 'weight': 1} for e in o['features']]
+    if t == 'lithostitched:placed' and 'placement' in o:
+        o['feature'] = {'feature': o['feature'], 'placement': o.pop('placement')}
+    if t in ('minecraft:cache', 'minecraft:interpolated', 'minecraft:blend_density') and 'argument' in o:
+        o['input'] = o.pop('argument')
+    if t in ('minecraft:add', 'minecraft:mul', 'minecraft:min', 'minecraft:max') and 'argument1' in o:
+        o['left'], o['right'] = o.pop('argument1'), o.pop('argument2')
+    return o
+
+changed = 0
+for f in glob.glob('src/main/**/*.json', recursive=True):
+    if '/worldgen/' not in f and '/lithostitched/' not in f:
+        continue
+    old = json.load(open(f))
+    new = fix(old)
+    if new != old:
+        json.dump(new, open(f, 'w'), indent=2)
+        changed += 1
+print('changed', changed)

@@ -13,7 +13,9 @@
               "tag": "minecraft:cannot_replace_below_tree_trunk"
             }
           },
-          "then": "minecraft:dirt"
+          "then": {
+            "id": "minecraft:dirt"
+          }
         }
       ]
     },
@@ -41,9 +43,13 @@
   "decorators": [],
   "foliage_placer": {
     "type": "regions_unexplored:bioshroom",
-    "secondary_provider": "minecraft:shroomlight"
+    "secondary_provider": {
+      "id": "minecraft:shroomlight"
+    }
   },
-  "foliage_provider": "regions_unexplored:pink_bioshroom_block",
+  "foliage_provider": {
+    "id": "regions_unexplored:pink_bioshroom_block"
+  },
   "ignore_vines": true,
   "minimum_size": {
     "type": "minecraft:two_layers_feature_size",

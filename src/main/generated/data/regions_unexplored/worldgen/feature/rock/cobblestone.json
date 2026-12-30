@@ -10,5 +10,7 @@
     "max_inclusive": 1,
     "min_inclusive": -1
   },
-  "state_provider": "minecraft:cobblestone"
+  "state_provider": {
+    "id": "minecraft:cobblestone"
+  }
 }

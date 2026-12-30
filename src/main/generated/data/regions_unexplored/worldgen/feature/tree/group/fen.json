@@ -16,8 +16,11 @@
       "weight": 4
     },
     {
-      "feature": "regions_unexplored:tree/dead_bog",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/dead_bog",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

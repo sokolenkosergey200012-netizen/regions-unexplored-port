@@ -9,8 +9,11 @@
       "weight": 4
     },
     {
-      "feature": "regions_unexplored:tree/pine",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/pine",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

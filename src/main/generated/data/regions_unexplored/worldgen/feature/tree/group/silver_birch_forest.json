@@ -9,8 +9,11 @@
       "weight": 3
     },
     {
-      "feature": "regions_unexplored:tree/silver_birch_tall",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/silver_birch_tall",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

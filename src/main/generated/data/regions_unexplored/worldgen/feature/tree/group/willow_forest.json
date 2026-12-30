@@ -16,12 +16,18 @@
       "weight": 3
     },
     {
-      "feature": "regions_unexplored:tree/small_oak",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/small_oak",
+        "placement": []
+      },
+      "weight": 1
     },
     {
-      "feature": "regions_unexplored:tree/blue_magnolia",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/blue_magnolia",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

@@ -10,5 +10,7 @@
     "max_inclusive": 1,
     "min_inclusive": -1
   },
-  "state_provider": "regions_unexplored:mossy_stone"
+  "state_provider": {
+    "id": "regions_unexplored:mossy_stone"
+  }
 }

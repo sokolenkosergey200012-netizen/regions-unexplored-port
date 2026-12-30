@@ -22,7 +22,6 @@
       }
     }
   ],
-  "dirt_provider": "minecraft:dirt",
   "foliage_placer": {
     "type": "minecraft:mega_pine_foliage_placer",
     "crown_height": {
@@ -41,7 +40,6 @@
       "waterlogged": "false"
     }
   },
-  "force_dirt": false,
   "ignore_vines": false,
   "minimum_size": {
     "type": "minecraft:two_layers_feature_size",
@@ -60,5 +58,8 @@
     "properties": {
       "axis": "y"
     }
+  },
+  "below_trunk_provider": {
+    "id": "minecraft:dirt"
   }
 }

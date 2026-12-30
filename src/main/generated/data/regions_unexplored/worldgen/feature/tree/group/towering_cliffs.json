@@ -9,8 +9,11 @@
       "weight": 19
     },
     {
-      "feature": "regions_unexplored:tree/dead_stripped_pine_mountain",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/dead_stripped_pine_mountain",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

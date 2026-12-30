@@ -9,8 +9,11 @@
       "weight": 2
     },
     {
-      "feature": "regions_unexplored:tree/oak_shrub_small",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/oak_shrub_small",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

@@ -9,8 +9,11 @@
       "weight": 3
     },
     {
-      "feature": "regions_unexplored:nether/tree/yellow_bioshroom_small",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:nether/tree/yellow_bioshroom_small",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

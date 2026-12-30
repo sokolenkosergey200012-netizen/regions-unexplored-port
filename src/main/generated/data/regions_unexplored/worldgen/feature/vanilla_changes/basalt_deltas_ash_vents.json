@@ -1,4 +1,6 @@
 {
   "type": "minecraft:simple_block",
-  "to_place": "regions_unexplored:ash_vent"
+  "to_place": {
+    "id": "regions_unexplored:ash_vent"
+  }
 }

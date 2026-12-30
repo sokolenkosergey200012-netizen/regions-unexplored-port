@@ -2,12 +2,18 @@
   "type": "minecraft:weighted_random_selector",
   "features": [
     {
-      "feature": "regions_unexplored:tree/giant_blue_bioshroom",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/giant_blue_bioshroom",
+        "placement": []
+      },
+      "weight": 1
     },
     {
-      "feature": "regions_unexplored:tree/giant_green_bioshroom",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/giant_green_bioshroom",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

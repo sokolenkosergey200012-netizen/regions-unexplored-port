@@ -1,7 +1,6 @@
 {
   "type": "minecraft:tree",
   "decorators": [],
-  "dirt_provider": "minecraft:dirt",
   "foliage_placer": {
     "type": "minecraft:pine_foliage_placer",
     "height": {
@@ -20,7 +19,6 @@
       "waterlogged": "false"
     }
   },
-  "force_dirt": false,
   "ignore_vines": true,
   "minimum_size": {
     "type": "minecraft:two_layers_feature_size",
@@ -39,5 +37,8 @@
     "properties": {
       "axis": "y"
     }
+  },
+  "below_trunk_provider": {
+    "id": "minecraft:dirt"
   }
 }

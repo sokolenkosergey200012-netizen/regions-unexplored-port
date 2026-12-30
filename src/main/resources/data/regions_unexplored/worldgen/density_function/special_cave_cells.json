@@ -1,8 +1,8 @@
 {
   "type": "minecraft:cache",
-  "argument": {
+  "input": {
     "type": "minecraft:cache",
-    "argument": {
+    "input": {
       "type": "lithostitched:shift",
       "input": {
         "type": "lithostitched:cellular",

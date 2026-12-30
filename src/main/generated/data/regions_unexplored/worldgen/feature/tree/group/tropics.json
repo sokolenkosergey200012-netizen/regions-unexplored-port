@@ -9,16 +9,25 @@
       "weight": 2
     },
     {
-      "feature": "regions_unexplored:tree/palm_shrub",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/palm_shrub",
+        "placement": []
+      },
+      "weight": 1
     },
     {
-      "feature": "regions_unexplored:tree/jungle",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/jungle",
+        "placement": []
+      },
+      "weight": 1
     },
     {
-      "feature": "regions_unexplored:tree/big_jungle",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/big_jungle",
+        "placement": []
+      },
+      "weight": 1
     },
     {
       "data": {

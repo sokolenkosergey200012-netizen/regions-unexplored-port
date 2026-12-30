@@ -1,4 +1,6 @@
 {
   "type": "minecraft:simple_block",
-  "to_place": "regions_unexplored:dorcel"
+  "to_place": {
+    "id": "regions_unexplored:dorcel"
+  }
 }

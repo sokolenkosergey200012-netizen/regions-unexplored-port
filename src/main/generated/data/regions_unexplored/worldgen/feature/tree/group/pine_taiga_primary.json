@@ -23,8 +23,11 @@
       "weight": 4
     },
     {
-      "feature": "regions_unexplored:tree/pine_skinny_tall",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/pine_skinny_tall",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

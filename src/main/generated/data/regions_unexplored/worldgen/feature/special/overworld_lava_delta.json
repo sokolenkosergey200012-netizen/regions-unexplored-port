@@ -8,7 +8,9 @@
   },
   "state_provider": {
     "type": "minecraft:rule_based",
-    "fallback": "minecraft:magma_block",
+    "fallback": {
+      "id": "minecraft:magma_block"
+    },
     "rules": [
       {
         "if_true": {

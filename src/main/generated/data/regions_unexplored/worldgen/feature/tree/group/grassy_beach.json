@@ -9,8 +9,11 @@
       "weight": 2
     },
     {
-      "feature": "regions_unexplored:tree/tall_palm",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/tall_palm",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

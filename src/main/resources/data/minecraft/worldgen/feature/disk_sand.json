@@ -8,7 +8,9 @@
   },
   "state_provider": {
     "type": "minecraft:rule_based",
-    "fallback": "minecraft:sand",
+    "fallback": {
+      "id": "minecraft:sand"
+    },
     "rules": [
       {
         "if_true": {
@@ -20,7 +22,9 @@
             0
           ]
         },
-        "then": "minecraft:sandstone"
+        "then": {
+          "id": "minecraft:sandstone"
+        }
       }
     ]
   },

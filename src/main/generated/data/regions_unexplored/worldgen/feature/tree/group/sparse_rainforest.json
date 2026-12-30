@@ -23,8 +23,11 @@
       "weight": 4
     },
     {
-      "feature": "regions_unexplored:tree/palm_shrub",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/palm_shrub",
+        "placement": []
+      },
+      "weight": 1
     },
     {
       "data": {

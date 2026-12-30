@@ -16,8 +16,11 @@
       "weight": 2
     },
     {
-      "feature": "regions_unexplored:tree/pine_shrub",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/pine_shrub",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

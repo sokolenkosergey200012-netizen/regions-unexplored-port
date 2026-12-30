@@ -25,7 +25,9 @@
     "max_exclusive": 1.0,
     "min_inclusive": 0.4
   },
-  "state_provider": "regions_unexplored:raw_redstone_block",
+  "state_provider": {
+    "id": "regions_unexplored:raw_redstone_block"
+  },
   "wind_speed": {
     "type": "minecraft:uniform",
     "max_exclusive": 0.3,

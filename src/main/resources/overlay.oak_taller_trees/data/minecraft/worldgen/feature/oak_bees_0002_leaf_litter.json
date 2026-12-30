@@ -6,7 +6,6 @@
       "probability": 0.002
     }
   ],
-  "dirt_provider": "minecraft:dirt",
   "foliage_placer": {
     "type": "minecraft:blob_foliage_placer",
     "height": 3,
@@ -21,7 +20,6 @@
       "waterlogged": "false"
     }
   },
-  "force_dirt": false,
   "ignore_vines": true,
   "minimum_size": {
     "type": "minecraft:two_layers_feature_size",
@@ -40,5 +38,8 @@
     "properties": {
       "axis": "y"
     }
+  },
+  "below_trunk_provider": {
+    "id": "minecraft:dirt"
   }
 }

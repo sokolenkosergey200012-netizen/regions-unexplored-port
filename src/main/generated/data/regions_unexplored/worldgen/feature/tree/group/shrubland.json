@@ -23,8 +23,11 @@
       "weight": 19
     },
     {
-      "feature": "regions_unexplored:tree/spruce_tall",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/spruce_tall",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

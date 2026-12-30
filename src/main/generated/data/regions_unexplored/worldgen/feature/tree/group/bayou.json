@@ -16,8 +16,11 @@
       "weight": 2
     },
     {
-      "feature": "regions_unexplored:tree/oak_bush",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/oak_bush",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }

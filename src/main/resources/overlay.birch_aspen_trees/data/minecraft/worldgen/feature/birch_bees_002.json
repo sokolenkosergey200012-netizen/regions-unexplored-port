@@ -11,7 +11,9 @@
             "tag": "minecraft:cannot_replace_below_tree_trunk"
           }
         },
-        "then": "minecraft:dirt"
+        "then": {
+          "id": "minecraft:dirt"
+        }
       }
     ]
   },

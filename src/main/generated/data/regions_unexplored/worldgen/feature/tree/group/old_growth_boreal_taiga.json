@@ -30,16 +30,25 @@
       "weight": 2
     },
     {
-      "feature": "regions_unexplored:tree/larch_golden",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/larch_golden",
+        "placement": []
+      },
+      "weight": 1
     },
     {
-      "feature": "regions_unexplored:tree/birch_aspen",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/birch_aspen",
+        "placement": []
+      },
+      "weight": 1
     },
     {
-      "feature": "regions_unexplored:tree/oak_bush",
-      "placement": []
+      "data": {
+        "feature": "regions_unexplored:tree/oak_bush",
+        "placement": []
+      },
+      "weight": 1
     }
   ]
 }
