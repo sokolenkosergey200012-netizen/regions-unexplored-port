@@ -1,5 +1,10 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,10 +20,27 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           ./gradlew buildAndCollect --stacktrace --no-configuration-cache -Porg.gradle.jvmargs=-Xmx3G 2>&1 | tee build.log
+          for j in $(find build/libs -name '*.jar' ! -name '*sources*'); do
+            echo "JAR $j $(stat -c %s $j)"
+            unzip -Z1 $j | awk -F/ '$1=="data"||$1=="assets"{print "IN-JAR "$1"/"$2"/"$3}' | sort | uniq -c
+          done
+      - name: Publish jar to the dist branch
+        run: |
+          mkdir -p /tmp/dist
+          find build/libs -name '*.jar' ! -name '*sources*' -exec cp {} /tmp/dist/ \;
+          cd /tmp/dist
+          git init -q -b dist
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Build of ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" dist
+      - name: Server smoke test
+        timeout-minutes: 40
+        run: python3 -I tools/smoke.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: result
           path: |
             build.log
+            server.log
             build/libs/**/*.jar
