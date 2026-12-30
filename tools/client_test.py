@@ -10,7 +10,11 @@ open('run/server.properties', 'w').write(
     'max-tick-time=-1\nview-distance=8\nsimulation-distance=5\nspawn-protection=0\ndifficulty=peaceful\n')
 open('run/options.txt', 'w').write(
     'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\npauseOnLostFocus:false\n'
-    'renderDistance:8\nnarrator:0\ntutorialStep:none\nfov:0.5\nguiScale:2\n')
+    'enableVsync:false\nmaxFps:30\nrenderDistance:8\nnarrator:0\ntutorialStep:none\nfov:0.5\nguiScale:2\n')
+
+# software window-system integration: without it Vulkan presentation hangs on a virtual X display
+os.environ['MESA_VK_WSI_DEBUG'] = 'sw'
+os.environ['MESA_VK_WSI_PRESENT_MODE'] = 'immediate'
 
 def start(task, logname, extra=()):
     return subprocess.Popen(['./gradlew', task, '--no-configuration-cache', '-q', *extra],
