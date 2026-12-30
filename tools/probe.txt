@@ -1,9 +1,4 @@
-net.minecraft.references.BlockItemId
-net.minecraft.world.level.levelgen.feature.stateproviders.RandomBlockProvider
-net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider
-net.minecraft.world.level.block.SlimeBlock
-net.minecraft.world.level.block.BedBlock
-dev.worldgen.lithostitched.api.worldgen.stateprovider.LithostitchedStateProviders
-net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt
-net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat
-net.minecraft.world.level.block.StandingSignBlock
+net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider
+net.minecraft.world.entity.EntityType
+dev.worldgen.lithostitched.api.worldgen.biomeinjector.ParameterBuilder
+net.minecraft.world.level.block.state.BlockBehaviour$Properties
