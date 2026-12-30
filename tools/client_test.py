@@ -49,7 +49,7 @@ def finish(code):
     problems('client.log', code != 0)
     print('==== server problems ====')
     problems('server.log', False)
-    subprocess.run("pkill -f KnotClient; pkill -f KnotServer", shell=True)
+    subprocess.run("pkill -f '[K]notClient'; pkill -f '[K]notServer'", shell=True)
     sys.exit(code)
 
 server = start('runServer', 'server.log')
@@ -58,8 +58,16 @@ if not (wait('server.log', 'RCON running', server, 900) and wait('server.log', '
     finish(1)
 print('SERVER STARTED')
 client = start('runClient', 'client.log', ('--args=--quickPlayMultiplayer 127.0.0.1:25565',))
-if not wait('server.log', 'joined the game', client, 900):
-    print('CLIENT DID NOT JOIN')
+if not wait('server.log', 'joined the game', client, 420):
+    print('CLIENT DID NOT JOIN, client exit code', client.poll())
+    for pid in subprocess.run("pgrep -f '[K]notClient|[K]notServer'", shell=True, capture_output=True, text=True).stdout.split():
+        dump = subprocess.run(['jstack', pid], capture_output=True, text=True).stdout
+        print('==== threads of', pid)
+        for block in dump.split('\n\n'):
+            if re.match(r'"(Render thread|Server thread|Netty|main|Worker)', block) and 'regions' in block or block.startswith(('"Render thread"', '"Server thread"')) or ('Netty' in block[:40] and 'net.minecraft' in block):
+                print(block[:2500])
+    print('==== client log after Connecting')
+    print(text('client.log').split('Connecting to', 1)[-1][-6000:])
     shot('failed')
     finish(1)
 player = re.search(r'(\S+) joined the game', text('server.log'))[1]
