@@ -1,30 +1,24 @@
-# Порт на Minecraft 26.3 (Fabric): НЕЗАВЕРШЕНО, ще не компілювалося
+# Port of Regions Unexplored 0.7.0-beta4 to Minecraft 26.3 (Fabric)
 
-Основа: Java з гілки `26.1-indev` (Apollounknowndev/RegionsUnexplored, beta3, MIT), дані та ресурси з jar beta4.
+## Requirements
+Fabric Loader 0.19.5+, Fabric API for 26.3, Lithostitched 2.0.6+ for 26.3 (apollib is bundled).
 
-## Зроблено
-- Дані оновлено з jar 0.7.0 beta4 і переведено у формат 26.3 (`tools/convert.py`, `tools/apply.py`):
-  генерація світу, шум, біоми, таблиці лута, досягнення, модифікатори Lithostitched.
-  Конвертер звірено з ванільними даними 26.1.2/26.3. У грі дані не перевірялися.
-- Налаштування збірки під 26.3 (лише Fabric), три перенесення імпортів, GitHub Actions.
+## Verified in GitHub Actions
+- The mod compiles.
+- A dedicated server boots with it and logs no errors.
+- `locate biome` finds 62 of 78 biomes. 14 of the others are in the mod's own `removed` tag;
+  `fungal_fen` and `tropical_river` have very narrow climate windows.
+- `place feature` succeeds for 365 of 384 features on simple test platforms. The rest mostly need
+  special surroundings (logs, ash, water depth, cave ceilings) or are disabled in the config.
 
-## Залишилося (без цього мод не збереться і не запуститься)
-- Java: виправити помилки компіляції (API 26.3 і Lithostitched 2.x).
-- Surface rules описані в Java; їх треба переписати на material rules і згенерувати
-  `regions_unexplored:overworld` та `regions_unexplored:nether`. Зараз модифікатори посилаються на ще не створені файли.
-- Оновити datagen. До того НЕ запускати його: він перезапише сконвертовані файли.
-- Перевірити рецепти, mixin-и, моделі та ресурси, запустити гру.
+## Not verified
+- The client: a test client loads all resources, but the virtual display hangs before a world can be
+  shown. Models, textures, particles, tints, GUI screens and renderers have not been seen.
+- Long play, existing worlds, multiplayer, other mods.
 
-## Збірка
-Потрібна Java 25: `./gradlew buildAndCollect` (Windows: `gradlew.bat buildAndCollect`).
-
-## Стан на 29.12.2026
-- Помилок компіляції: 1070 -> 384 (datagen виключено; список може ще зрости).
-- Додано `compat/` (старі feature поверх нового інтерфейсу Feature) і `tools/migrate.py`.
-- API 26.3 дивитися так: вписати класи в `tools/probe.txt`, запушити, прочитати лог workflow `probe`.
-
-### Наступні кроки
-1. `TreeConfiguration` -> `TreeFeature` у placers; новий конструктор `TreeGrower` (name, trees, mega, flowers, shortest).
-2. Блоки: `simpleCodec`, конструктори листя, `EntityTypes`/`BlockEntityTypes`, стрипінг (`BlockTransformers`).
-3. State providers реєструються як MapCodec у `BLOCK_STATE_PROVIDER_TYPE`.
-4. Surface rules -> material rules (+ JSON).
+## Behaviour differences from the 26.1 version
+- Axe stripping and shovel paths for the mod's blocks use a Fabric use-block event.
+- Composting chances and fuel times are set as item components.
+- Carvers no longer restore peat/silt grass under carved areas (the vanilla hook is gone).
+- Frogs now bounce on giant lily pads like other entities.
+- Datagen and NeoForge are not ported.
