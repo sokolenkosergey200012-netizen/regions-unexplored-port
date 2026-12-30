@@ -6,24 +6,28 @@ vanilla = {'minecraft:' + os.path.basename(f)[:-5]
 PROVIDERS = {'to_place', 'trunk_provider', 'foliage_provider', 'below_trunk_provider', 'cap_provider', 'stem_provider',
              'glow_block_provider', 'state_provider', 'block_state_provider', 'provider', 'block_provider',
              'secondary_provider', 'branch_provider', 'root_provider', 'stock_provider', 'slope', 'slopeTop',
-             'fallback', 'then'}
+             'fallback', 'then', 'ground_state'}
 
-def fix(o):
+def fix(o, providers):
     if isinstance(o, list):
-        return [fix(v) for v in o]
+        return [fix(v, providers) for v in o]
     if not isinstance(o, dict):
         return o
-    o = {k: fix(v) for k, v in o.items()}
+    o = {k: fix(v, providers) for k, v in o.items()}
     t = o.get('type')
     if t == 'minecraft:tree' and 'dirt_provider' in o:
         o['below_trunk_provider'] = o.pop('dirt_provider')
         o.pop('force_dirt', None)
     for k in list(o):
         v = o[k]
-        if k in PROVIDERS and isinstance(v, str) and ':' in v and not v.startswith('#') and v not in vanilla:
+        if providers and k in PROVIDERS and isinstance(v, str) and ':' in v and not v.startswith('#') and v not in vanilla:
             o[k] = {'id': v}
     if t == 'minecraft:weighted_random_selector':
         o['features'] = [e if 'data' in e else {'data': e, 'weight': 1} for e in o['features']]
+    if t == 'lithostitched:weighted' and 'entries' in o:
+        o['providers'] = o.pop('entries')
+    if t == 'lithostitched:offset' and 'x_offset' in o:
+        o = {'type': 'minecraft:offset', 'x': o['x_offset'], 'y': o['y_offset'], 'z': o['z_offset']}
     if t == 'lithostitched:placed' and 'placement' in o:
         o['feature'] = {'feature': o['feature'], 'placement': o.pop('placement')}
     if t in ('minecraft:cache', 'minecraft:interpolated', 'minecraft:blend_density') and 'argument' in o:
@@ -37,7 +41,9 @@ for f in glob.glob('src/main/**/*.json', recursive=True):
     if '/worldgen/' not in f and '/lithostitched/' not in f:
         continue
     old = json.load(open(f))
-    new = fix(old)
+    new = fix(old, '/worldgen/feature/' in f)
+    if '/worldgen/material_rule/' in f and isinstance(new, list):
+        new = {'type': 'minecraft:sequence', 'sequence': new}
     if new != old:
         json.dump(new, open(f, 'w'), indent=2)
         changed += 1

@@ -49,7 +49,7 @@
   },
   "foliage_provider": {
     "type": "lithostitched:weighted",
-    "entries": [
+    "providers": [
       {
         "data": {
           "id": "minecraft:oak_leaves",

@@ -40,18 +40,18 @@
           "chance": 2
         },
         {
-          "type": "lithostitched:offset",
-          "x_offset": {
+          "type": "minecraft:offset",
+          "x": {
             "type": "minecraft:uniform",
             "max_inclusive": 1,
             "min_inclusive": -1
           },
-          "y_offset": {
+          "y": {
             "type": "minecraft:uniform",
             "max_inclusive": 3,
             "min_inclusive": 2
           },
-          "z_offset": {
+          "z": {
             "type": "minecraft:uniform",
             "max_inclusive": 1,
             "min_inclusive": -1

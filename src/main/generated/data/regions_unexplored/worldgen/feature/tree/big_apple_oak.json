@@ -46,7 +46,7 @@
       "branch_block": "regions_unexplored:oak_branch",
       "leaves_provider": {
         "type": "lithostitched:weighted",
-        "entries": [
+        "providers": [
           {
             "data": {
               "id": "minecraft:oak_leaves",
@@ -91,7 +91,7 @@
   },
   "foliage_provider": {
     "type": "lithostitched:weighted",
-    "entries": [
+    "providers": [
       {
         "data": {
           "id": "minecraft:oak_leaves",
