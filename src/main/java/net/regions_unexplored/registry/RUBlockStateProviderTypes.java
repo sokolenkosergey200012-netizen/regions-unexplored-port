@@ -12,6 +12,7 @@ import java.util.function.Supplier;
 public interface RUBlockStateProviderTypes {
     Supplier<MapCodec<RandomizedGroundCoverStateProvider>> RANDOMIZED_GROUND_COVER = register("randomized_ground_cover", RandomizedGroundCoverStateProvider.CODEC);
     Supplier<MapCodec<KeyHackStateProvider>> KEY_HACK = register("key_hack", KeyHackStateProvider.CODEC);
+    Supplier<MapCodec<net.regions_unexplored.worldgen.stateprovider.SubstrateStateProvider>> SUBSTRATE = register("substrate", net.regions_unexplored.worldgen.stateprovider.SubstrateStateProvider.CODEC);
 
     static <T extends BlockStateProvider> Supplier<MapCodec<T>> register(String name, MapCodec<T> codec) {
         Registrar.register(BuiltInRegistries.BLOCK_STATE_PROVIDER_TYPE, name, () -> codec);

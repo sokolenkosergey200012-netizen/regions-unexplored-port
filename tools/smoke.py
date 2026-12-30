@@ -89,6 +89,8 @@ try:
 
     print(cmd('forceload add -48 -48 48 48'))
     time.sleep(5)
+    for mob in ('sheep', 'villager', 'zombie'):
+        print(cmd(f'summon minecraft:{mob} 0 200 0'))
     cmd('fill -20 99 -20 20 99 20 minecraft:grass_block')
     features = ids('feature')
     placed = 0
