@@ -99,15 +99,33 @@ try:
     reset()
     print('FILL', cmd('fill -20 200 -20 20 209 20 minecraft:stone'), cmd('fill -20 200 -20 20 209 20 minecraft:air'))
     features = ids('feature')
+    def place(f, ground, extra=(), y=200):
+        reset()
+        cmd(f'fill -20 199 -20 20 199 20 {ground}')
+        for e in extra:
+            cmd(e)
+        return 'Placed' in cmd(f'place feature regions_unexplored:{f} 0 {y} 0')
+    water = ('fill -20 200 -20 20 200 20 minecraft:water',)
+    deep = ('fill -20 200 -20 20 206 20 minecraft:water',)
+    roof = ('fill -20 206 -20 20 206 20 minecraft:netherrack',)
+    cave = ('fill -20 206 -20 20 206 20 minecraft:stone',)
+    setups = [('minecraft:grass_block', ()), ('minecraft:netherrack', ()), ('minecraft:netherrack', roof),
+              ('minecraft:sand', ()), ('minecraft:sand', water), ('minecraft:dirt', water), ('minecraft:sand', deep),
+              ('minecraft:stone', cave), ('minecraft:soul_sand', ()), ('minecraft:red_sand', ()), ('minecraft:mud', ())]
+    for n in ('brimsprout', 'cobalt', 'glistering', 'mycotoxic', 'blackstone'):
+        for block in (f'regions_unexplored:{n}_nylium', f'regions_unexplored:{n}_nyliium'):
+            if 'Unknown' not in (r := cmd(f'setblock 0 250 0 {block}')) and 'Incorrect' not in r:
+                setups += [(block, ()), (block, roof)]
+    cmd('setblock 0 250 0 minecraft:air')
     placed = 0
     for f in features:
-        reset()
-        r = cmd(f'place feature regions_unexplored:{f} 0 200 0')
-        if 'Placed' in r:
-            placed += 1
+        for ground, extra in setups:
+            if place(f, ground, extra):
+                placed += 1
+                break
         else:
-            print('FEATURE', f, '->', r[:150])
-    print(f'FEATURES placed {placed}/{len(features)} (others may need special terrain)')
+            print('FEATURE FAILED', f)
+    print(f'FEATURES placed {placed}/{len(features)}')
     print(cmd('stop'))
     server.wait(timeout=300)
 except Exception as e:
