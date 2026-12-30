@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 
 public class HyacinthStockConfiguration implements FeatureConfiguration {
     public static final Codec<HyacinthStockConfiguration> CODEC = RecordCodecBuilder.create((p_225468_) -> {
-        return p_225468_.group(BlockStateProvider.CODEC.fieldOf("stock_provider").forGetter((stockBlock) -> {
+        return p_225468_.group(BlockStateProvider.DIRECT_CODEC.fieldOf("stock_provider").forGetter((stockBlock) -> {
             return stockBlock.stockProvider;
         }), Codec.INT.fieldOf("minimum_size").forGetter((minimumSize) -> {
             return minimumSize.minimumSize;

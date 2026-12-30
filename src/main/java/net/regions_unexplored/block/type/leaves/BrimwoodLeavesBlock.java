@@ -1,5 +1,6 @@
 package net.regions_unexplored.block.type.leaves;
 
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.entity.EntityTypes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -17,7 +18,7 @@ import net.regions_unexplored.block.RUBlockUtils;
 
 public class BrimwoodLeavesBlock extends LeavesBlock {
     public BrimwoodLeavesBlock(BlockBehaviour.Properties properties) {
-        super(0, properties.mapColor(MapColor.COLOR_BROWN).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(BrimwoodLeavesBlock::ocelotOrParrot).isSuffocating(BrimwoodLeavesBlock::never).isViewBlocking(BrimwoodLeavesBlock::never).pushReaction(PushReaction.POPPED).isRedstoneConductor(RUBlockUtils::never));
+        super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties.mapColor(MapColor.COLOR_BROWN).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(BrimwoodLeavesBlock::ocelotOrParrot).isSuffocating(BrimwoodLeavesBlock::never).isViewBlocking(RUBlockUtils::never).pushReaction(PushReaction.POPPED).isRedstoneConductor(RUBlockUtils::never));
     }
 
     private static boolean never(BlockState state, BlockGetter getter, BlockPos pos) {
@@ -26,11 +27,5 @@ public class BrimwoodLeavesBlock extends LeavesBlock {
 
     private static Boolean ocelotOrParrot(BlockState state, BlockGetter getter, BlockPos pos, EntityType<?> type) {
         return type == EntityTypes.OCELOT || type == EntityTypes.PARROT;
-    }
-    
-    
-    @Override
-    protected void spawnFallingLeavesParticle(Level level, BlockPos blockPos, RandomSource randomSource) {
-    
     }
 }

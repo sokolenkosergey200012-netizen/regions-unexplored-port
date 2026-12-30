@@ -27,10 +27,6 @@ import net.regions_unexplored.registry.data.RURegions;
 public class RULithostitched {
     public static void init() {
         AddWorldgenModifiersEvent.EVENT.register((registries, consumer) -> {
-            consumer.accept(
-                RegionsUnexplored.id("surface_rule/nether"),
-                WorldgenModifier.builder().addSurfaceRule(Level.NETHER, InjectionType.PREPEND, RUSurfaceRuleBuilder.nether())
-            );
             
             var biomes = registries.lookupOrThrow(Registries.BIOME);
             var features = registries.lookupOrThrow(Registries.PLACED_FEATURE);
@@ -48,7 +44,7 @@ public class RULithostitched {
                 RegionsUnexplored.id("inferno/no_aquifers"),
                 WorldgenModifier.builder().wrapAquifers(Level.OVERWORLD, dev.worldgen.lithostitched.api.worldgen.util.AquiferTarget.FLUID_LEVEL_FLOODEDNESS, DensityFunctions.rangeChoice(
                     dfs.getValueOrThrow(RUDensityFunctions.INFERNO_WEIGHT),
-                    0.001,
+                    0.001F,
                     64,
                     DensityFunctions.constant(0),
                     LithostitchedDensityFunctions.wrappedMarker()

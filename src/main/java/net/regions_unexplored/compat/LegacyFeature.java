@@ -34,7 +34,7 @@ public abstract class LegacyFeature<C> {
         for (int i = 0; i < 2; i++) {
             cursor.move(0, 1, 0);
             if (level.getBlockState(cursor).isAir()) return;
-            level.getChunk(cursor).markPosForPostprocessing(cursor);
+            level.getChunk(cursor).markPosForPostProcessing(cursor);
         }
     }
 

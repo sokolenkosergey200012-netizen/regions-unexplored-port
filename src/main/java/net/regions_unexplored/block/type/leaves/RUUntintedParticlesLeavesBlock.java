@@ -1,5 +1,7 @@
 package net.regions_unexplored.block.type.leaves;
 
+import net.minecraft.world.level.block.FallingParticlesLeavesBlock;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -11,13 +13,13 @@ import net.regions_unexplored.block.BlockFactory;
 
 import java.util.function.Supplier;
 
-public class RUUntintedParticlesLeavesBlock extends LeavesBlock {
+public class RUUntintedParticlesLeavesBlock extends FallingParticlesLeavesBlock {
     public static final float PARTICLE_CHANCE = 0.025f;
 
     private final Supplier<SimpleParticleType> particle;
 
     public RUUntintedParticlesLeavesBlock(Properties properties, Supplier<SimpleParticleType> particle) {
-        super(PARTICLE_CHANCE, properties);
+        super(PARTICLE_CHANCE, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
         this.particle = particle;
     }
 

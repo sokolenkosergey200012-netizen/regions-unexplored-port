@@ -26,7 +26,7 @@ public class PlaceOnGroundDecorator extends TreeDecorator {
         ExtraCodecs.POSITIVE_INT.fieldOf("tries").orElse(128).forGetter(p -> p.tries),
         ExtraCodecs.NON_NEGATIVE_INT.fieldOf("radius").orElse(2).forGetter(p -> p.radius),
         ExtraCodecs.NON_NEGATIVE_INT.fieldOf("height").orElse(1).forGetter(p -> p.height),
-        BlockStateProvider.CODEC.fieldOf("block_state_provider").forGetter(p -> p.blockStateProvider)
+        BlockStateProvider.DIRECT_CODEC.fieldOf("block_state_provider").forGetter(p -> p.blockStateProvider)
     ).apply(i, PlaceOnGroundDecorator::new));
     public static final TreeDecoratorType<PlaceOnGroundDecorator> TYPE = new TreeDecoratorType<>(CODEC);
 

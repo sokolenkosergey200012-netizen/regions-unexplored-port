@@ -32,7 +32,7 @@ public class GiantLilyPadBlock extends HorizontalDirectionalBlock {
     protected static final VoxelShape WEST = Block.box(2, 0, 2, 16, 2, 16);
 
     public GiantLilyPadBlock(Properties properties) {
-        super(properties);
+        super(properties.bounceRestitution(1.0F));
     }
 
 
@@ -48,34 +48,6 @@ public class GiantLilyPadBlock extends HorizontalDirectionalBlock {
                 super.fallOn(level, state, pos, entity, fallDistance);
             } else {
                 entity.causeFallDamage(fallDistance, 0.0F, level.damageSources().fall());
-            }
-        }
-    }
-
-    @Override
-    public void updateEntityMovementAfterFallOn(final BlockGetter level, final Entity entity) {
-        Vec3 vec3 = entity.getDeltaMovement();
-        if (vec3.y < -0.7D) {
-            if(entity.getType() != EntityTypes.FROG) {
-                if (entity.isSuppressingBounce()) {
-                    super.updateEntityMovementAfterFallOn(level, entity);
-                } else {
-                    this.bounceUp(entity);
-                }
-            }
-        }
-        else{
-            entity.setDeltaMovement(entity.getDeltaMovement().multiply(1, 0, 1));
-            entity.setDeltaMovement(entity.getDeltaMovement().multiply(1, 0, 1));
-        }
-    }
-
-    private void bounceUp(Entity entity) {
-        if(entity.getType() != EntityTypes.FROG) {
-            Vec3 vec3 = entity.getDeltaMovement();
-            if (vec3.y < 0) {
-                double d0 = entity instanceof LivingEntity ? 1 : 0.8D;
-                entity.setDeltaMovement(vec3.x, -vec3.y * d0, vec3.z);
             }
         }
     }

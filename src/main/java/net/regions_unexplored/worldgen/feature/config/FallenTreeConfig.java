@@ -1,8 +1,9 @@
 package net.regions_unexplored.worldgen.feature.config;
 
+import net.minecraft.world.level.levelgen.feature.stateproviders.RandomBlockProvider;
+import net.minecraft.core.HolderSet;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.worldgen.lithostitched.api.worldgen.stateprovider.LithostitchedStateProviders;
 import net.minecraft.core.Direction;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
@@ -26,14 +27,14 @@ public record FallenTreeConfig(BlockStateProvider trunkProvider, IntProvider log
 		),
 		new AttachedToLogsDecorator(
 			0.05f,
-			LithostitchedStateProviders.randomBlock(Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM),
+			new RandomBlockProvider(HolderSet.direct(Blocks.BROWN_MUSHROOM.builtInRegistryHolder(), Blocks.RED_MUSHROOM.builtInRegistryHolder())),
 			List.of(Direction.UP),
 			false
 		)
 	);
 	
 	public static final Codec<FallenTreeConfig> CODEC = RecordCodecBuilder.create(i -> i.group(
-		BlockStateProvider.CODEC.fieldOf("trunk_provider").forGetter(FallenTreeConfig::trunkProvider),
+		BlockStateProvider.DIRECT_CODEC.fieldOf("trunk_provider").forGetter(FallenTreeConfig::trunkProvider),
 		IntProviders.codec(0, 16).fieldOf("log_length").forGetter(FallenTreeConfig::logLength),
 		TreeDecorator.CODEC.listOf().fieldOf("stump_decorators").forGetter(FallenTreeConfig::stumpDecorators),
 		TreeDecorator.CODEC.listOf().fieldOf("log_decorators").forGetter(FallenTreeConfig::logDecorators)

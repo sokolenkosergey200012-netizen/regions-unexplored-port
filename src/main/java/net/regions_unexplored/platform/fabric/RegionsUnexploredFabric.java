@@ -28,6 +28,7 @@ public class RegionsUnexploredFabric implements ModInitializer {
     public static void afterRegistriesFreeze() {
         RegionsUnexplored.afterRegistriesFreeze();
         FurnaceBurnTimesFabric.setup();
+        net.regions_unexplored.platform.fabric.block.compat.CompostableBlocksFabric.setup();
         
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
             RUCreativeModeTabs.addToBuildingBlocks(entries::insertAfter);

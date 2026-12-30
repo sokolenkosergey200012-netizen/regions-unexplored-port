@@ -1,5 +1,6 @@
 package net.regions_unexplored.block.type.dirt;
 
+import net.minecraft.tags.ItemTags;
 import java.util.Optional;
 import java.util.function.Supplier;
 
@@ -18,10 +19,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
@@ -59,17 +58,17 @@ public class RUGrassBlock extends SnowyBlock implements BonemealableBlock {
 			return InteractionResult.PASS;
 		}
 		
-		if (stack.getItem() instanceof ShovelItem && this.pathBlock.isPresent()) {
+		if (stack.is(ItemTags.SHOVELS) && this.pathBlock.isPresent()) {
 			if (!level.isClientSide()) {
-				updateBlock(this.pathBlock, SoundEvents.SHOVEL_FLATTEN, stack, level, pos, player, hand);
+				updateBlock(this.pathBlock, SoundEvents.SHOVEL_FLATTEN.value(), stack, level, pos, player, hand);
 				return InteractionResult.SUCCESS_SERVER;
 			}
 			return InteractionResult.SUCCESS;
 		}
 		
-		if (stack.getItem() instanceof HoeItem && this.farmlandBlock.isPresent()) {
+		if (stack.is(ItemTags.HOES) && this.farmlandBlock.isPresent()) {
 			if (!level.isClientSide()) {
-				updateBlock(this.farmlandBlock, SoundEvents.HOE_TILL, stack, level, pos, player, hand);
+				updateBlock(this.farmlandBlock, SoundEvents.HOE_TILL.value(), stack, level, pos, player, hand);
 				return InteractionResult.SUCCESS_SERVER;
 			}
 			return InteractionResult.SUCCESS;
@@ -141,7 +140,7 @@ public class RUGrassBlock extends SnowyBlock implements BonemealableBlock {
 		} else if (aboveState.getFluidState().isFull()) {
 			return false;
 		} else {
-			int lightBlockInto = LightEngine.getLightBlockInto(state, aboveState, Direction.UP, aboveState.getLightDampening());
+			int lightBlockInto = LightEngine.getLightDampeningInto(state, aboveState, Direction.UP, aboveState.getLightDampening());
 			return lightBlockInto < 15;
 		}
 	}

@@ -139,7 +139,7 @@ public class BiomeTarget {
 			return builder.forcePlacement(
 				biome,
 				ParameterBuilder.create()
-				.climateMin(DEPTH, 0.2)
+				.climateMin(DEPTH, 0.2F)
 				.climateMin(WEIRDNESS, 0)
 				.densityFunctionMax(dfs.getOrThrow(RUDensityFunctions.SPECIAL_CAVE_CELLS), 0.1)
 			);
@@ -148,7 +148,7 @@ public class BiomeTarget {
 			return builder.forcePlacement(
 				biome,
 				ParameterBuilder.create()
-				.climateMin(DEPTH, 0.2)
+				.climateMin(DEPTH, 0.2F)
 				.climateMax(WEIRDNESS, 0)
 				.densityFunctionMax(dfs.getOrThrow(RUDensityFunctions.SPECIAL_CAVE_CELLS), 0.1)
 			);
@@ -156,13 +156,13 @@ public class BiomeTarget {
 		if (biome.is(RUBiomes.INFERNO)) {
 			return builder.forcePlacement(
 				biome,
-				ParameterBuilder.create().climateMin(DEPTH, 0.2).densityFunctionMin(dfs.getOrThrow(RUDensityFunctions.INFERNO_WEIGHT), 0.001)
+				ParameterBuilder.create().climateMin(DEPTH, 0.2F).densityFunctionMin(dfs.getOrThrow(RUDensityFunctions.INFERNO_WEIGHT), 0.001)
 			);
 		}
 		if (biome.is(RUBiomes.CHALK_CLIFFS)) {
 			return builder.forcePlacement(
 				biome,
-				ParameterBuilder.create().climateRange(CONTINENTALNESS, -0.19, -0.11).climateMax(EROSION, -0.6).climateRange(TEMPERATURE, -0.1, 0.2)
+				ParameterBuilder.create().climateRange(CONTINENTALNESS, -0.19F, -0.11F).climateMax(EROSION, -0.6F).climateRange(TEMPERATURE, -0.1F, 0.2F)
 			);
 		}
 		
@@ -174,7 +174,7 @@ public class BiomeTarget {
 		if (this.parameters.isEmpty()) return builder;
 		for (var entry : this.parameters.get().entrySet()) {
 			DoubleRange range = entry.getValue();
-			builder.climateRange(entry.getKey(), range.min(), range.max());
+			builder.climateRange(entry.getKey(), (float) range.min(), (float) range.max());
 		}
 		return builder;
 	}

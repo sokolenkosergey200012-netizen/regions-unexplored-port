@@ -9,7 +9,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 
 public record RockFeatureConfig(BlockStateProvider stateProvider, IntProvider blobCount, IntProvider blobOffsetXZ) implements FeatureConfiguration {
     public static final Codec<RockFeatureConfig> CODEC = RecordCodecBuilder.create(i -> i.group(
-        BlockStateProvider.CODEC.fieldOf("state_provider").forGetter(RockFeatureConfig::stateProvider),
+        BlockStateProvider.DIRECT_CODEC.fieldOf("state_provider").forGetter(RockFeatureConfig::stateProvider),
         IntProviders.POSITIVE_CODEC.fieldOf("blob_count").forGetter(RockFeatureConfig::blobCount),
         IntProviders.CODEC.fieldOf("blob_offset_xz").forGetter(RockFeatureConfig::blobOffsetXZ)
     ).apply(i, RockFeatureConfig::new));

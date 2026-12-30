@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import static net.regions_unexplored.worldgen.foliageplacer.RUFoliagePlacerUtils.*;
 
 public class BioshroomFoliagePlacer extends BlobFoliagePlacer {
-    public static final MapCodec<BioshroomFoliagePlacer> CODEC = BlockStateProvider.CODEC.fieldOf("secondary_provider").xmap(BioshroomFoliagePlacer::new, BioshroomFoliagePlacer::secondaryProvider);
+    public static final MapCodec<BioshroomFoliagePlacer> CODEC = BlockStateProvider.DIRECT_CODEC.fieldOf("secondary_provider").xmap(BioshroomFoliagePlacer::new, BioshroomFoliagePlacer::secondaryProvider);
     public static final FoliagePlacerType<BioshroomFoliagePlacer> TYPE = new FoliagePlacerType<>(CODEC);
     private final BlockStateProvider secondaryProvider;
     

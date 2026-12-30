@@ -45,7 +45,7 @@ public interface RUTreeGrowers {
     RUTreeGrower BRIMWOOD = RUTreeGrower.create1x1("brimwood", 0.25F, TREE_BRIM_WILLOW, TREE_TALL_BRIM_WILLOW);
     RUTreeGrower COBALT = RUTreeGrower.create1x1("cobalt", TREE_COBALT);
     TreeGrower SILVER_BIRCH = grower("silver_birch", 0.25F, empty(), empty(), of(TREE_SILVER_BIRCH), of(TREE_SILVER_BIRCH_TALL), empty(), empty());
-    TreeGrower SMALL_OAK = grower("small_oak", empty(), of(TREE_SMALL_OAK), empty());
+    TreeGrower SMALL_OAK = grower("small_oak", 0.0F, empty(), empty(), of(TREE_SMALL_OAK), empty(), empty(), empty());
     TreeGrower SOCOTRA = grower("socotra", 0.1F, empty(), empty(), of(TREE_LARGE_SOCOTRA), of(TREE_SMALL_SOCOTRA), empty(), empty());
     TreeGrower WILLOW = grower("willow", 0.1F, empty(), empty(), of(TREE_WILLOW), of(TREE_BIG_WILLOW), empty(), empty());
     TreeGrower MAGNOLIA = grower("magnolia", 0.1F, empty(), empty(), of(TREE_MAGNOLIA), of(TREE_BIG_MAGNOLIA), empty(), empty());

@@ -1,5 +1,6 @@
 package net.regions_unexplored.block.type.leaves;
 
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -8,12 +9,6 @@ import net.minecraft.world.level.block.LeavesBlock;
 
 public class NoParticleLeavesBlock extends LeavesBlock {
 	public NoParticleLeavesBlock(Properties properties) {
-		super(0, properties);
-	}
-	
-	
-	@Override
-	protected void spawnFallingLeavesParticle(Level level, BlockPos blockPos, RandomSource randomSource) {
-	
+		super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
 	}
 }

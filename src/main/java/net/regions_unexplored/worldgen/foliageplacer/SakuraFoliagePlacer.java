@@ -136,7 +136,7 @@ public class SakuraFoliagePlacer extends FoliagePlacer {
         if (!TreeFeature.validTreePos(level, pos)) {
             return false;
         } else {
-            BlockState blockstate = treeConfiguration.foliageProvider.getState(level, random, pos);
+            BlockState blockstate = treeConfiguration.foliageProvider().value().getState(level, random, pos);
             if (blockstate.hasProperty(BlockStateProperties.WATERLOGGED)) {
                 blockstate = blockstate.setValue(BlockStateProperties.WATERLOGGED, level.isFluidAtPosition(pos, (p_225638_) -> {
 	                return p_225638_.isSourceOfType(Fluids.WATER);

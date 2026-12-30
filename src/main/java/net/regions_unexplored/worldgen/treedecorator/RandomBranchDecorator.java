@@ -29,7 +29,7 @@ public class RandomBranchDecorator extends TreeDecorator {
         BuiltInRegistries.BLOCK.byNameCodec().fieldOf("branch_block").forGetter(d -> d.branchBlock),
         BuiltInRegistries.BLOCK.byNameCodec().fieldOf("log_block").forGetter(d -> d.logBlock),
         Codec.intRange(0, 16).fieldOf("required_empty_blocks").forGetter(d -> d.requiredEmptyBlocks),
-        BlockStateProvider.CODEC.optionalFieldOf("leaves_provider").forGetter(d -> d.leavesProvider)
+        BlockStateProvider.DIRECT_CODEC.optionalFieldOf("leaves_provider").forGetter(d -> d.leavesProvider)
     ).apply(i, RandomBranchDecorator::new));
 
     public static final TreeDecoratorType<RandomBranchDecorator> TYPE = new TreeDecoratorType<>(CODEC);

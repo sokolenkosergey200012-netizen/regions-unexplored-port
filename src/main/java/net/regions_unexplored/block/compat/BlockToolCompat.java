@@ -9,6 +9,7 @@ import static net.regions_unexplored.util.BlockCompatUtil.*;
 
 public class BlockToolCompat {
     public static void setup() {
+        registerToolUse();
         // TODO: For 26.1 port, replace with `strippables` data map on Neo
         for (WoodSet set : RUBlocks.WOOD_SETS) {
             Block log = set.getLog();

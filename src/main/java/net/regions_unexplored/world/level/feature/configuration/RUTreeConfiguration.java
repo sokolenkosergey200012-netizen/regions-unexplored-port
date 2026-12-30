@@ -13,9 +13,9 @@ import java.util.List;
 
 public record RUTreeConfiguration(BlockStateProvider trunkProvider, BlockStateProvider foliageProvider, BlockStateProvider branchProvider, List<TreeDecorator> decorators, int minimumSize, int sizeVariation) implements FeatureConfiguration {
     public static final Codec<RUTreeConfiguration> CODEC = RecordCodecBuilder.create(i -> i.group(
-        BlockStateProvider.CODEC.fieldOf("trunk_provider").forGetter(config -> config.trunkProvider),
-        BlockStateProvider.CODEC.fieldOf("foliage_provider").forGetter(config -> config.foliageProvider),
-        BlockStateProvider.CODEC.fieldOf("branch_provider").forGetter(config -> config.branchProvider),
+        BlockStateProvider.DIRECT_CODEC.fieldOf("trunk_provider").forGetter(config -> config.trunkProvider),
+        BlockStateProvider.DIRECT_CODEC.fieldOf("foliage_provider").forGetter(config -> config.foliageProvider),
+        BlockStateProvider.DIRECT_CODEC.fieldOf("branch_provider").forGetter(config -> config.branchProvider),
         TreeDecorator.CODEC.listOf().optionalFieldOf("decorators", List.of()).forGetter(config -> config.decorators),
         ExtraCodecs.POSITIVE_INT.fieldOf("minimum_size").forGetter(config -> config.minimumSize),
         ExtraCodecs.NON_NEGATIVE_INT.fieldOf("size_variation").forGetter(config -> config.sizeVariation)

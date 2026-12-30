@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockIds;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -12,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 public class KeyHackStateProvider implements BlockStateProvider {
-	public static final MapCodec<KeyHackStateProvider> CODEC = MapCodec.unit(new KeyHackStateProvider(BlockIds.DIRT));
+	public static final MapCodec<KeyHackStateProvider> CODEC = MapCodec.unit(new KeyHackStateProvider(BlockItemIds.DIRT.block()));
 	private final ResourceKey<Block> block;
 	
 	public KeyHackStateProvider(ResourceKey<Block> block) {

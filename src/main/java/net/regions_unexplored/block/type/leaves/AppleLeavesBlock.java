@@ -1,6 +1,7 @@
 package net.regions_unexplored.block.type.leaves;
 
-import dev.worldgen.lithostitched.api.util.WeightedList;
+import net.minecraft.core.Holder;
+import net.minecraft.util.random.WeightedList;
 import dev.worldgen.lithostitched.api.worldgen.stateprovider.LithostitchedStateProviders;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +33,6 @@ import net.regions_unexplored.registry.RUBlocks;
 import net.regions_unexplored.registry.RUParticleTypes;
 import net.regions_unexplored.registry.data.RULootTables;
 
-import static net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.of;
 
 public class AppleLeavesBlock extends RUTintedParticlesLeavesBlock implements BonemealableBlock{
     public static final int MAX_AGE = 4;
@@ -100,6 +100,7 @@ public class AppleLeavesBlock extends RUTintedParticlesLeavesBlock implements Bo
                 Block.dropFromBlockInteractLootTable(
                     serverLevel,
                     RULootTables.HARVEST_APPLE_OAK_LEAVES,
+                    pos,
                     state,
                     level.getBlockEntity(pos),
                     null,
@@ -143,9 +144,9 @@ public class AppleLeavesBlock extends RUTintedParticlesLeavesBlock implements Bo
     }
 
     public static BlockStateProvider createStateProvider(int normalWeight) {
-        return LithostitchedStateProviders.weighted(WeightedList.<BlockStateProvider>builder()
-            .add(simple(Blocks.OAK_LEAVES), normalWeight)
-            .add(new RandomizedIntStateProvider(simple(RUBlocks.APPLE_OAK_NATURAL_SET.getLeaves()), AppleLeavesBlock.AGE, UniformInt.of(2, 4)), 1)
+        return LithostitchedStateProviders.weighted(WeightedList.<Holder<BlockStateProvider>>builder()
+            .add(BlockStateProvider.holderOf(Blocks.OAK_LEAVES), normalWeight)
+            .add(Holder.direct(new RandomizedIntStateProvider(BlockStateProvider.holderOf(RUBlocks.APPLE_OAK_NATURAL_SET.getLeaves()), AppleLeavesBlock.AGE, UniformInt.of(2, 4))), 1)
         .build());
     }
 }

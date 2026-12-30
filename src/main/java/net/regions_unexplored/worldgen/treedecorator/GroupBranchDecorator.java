@@ -31,7 +31,7 @@ public class GroupBranchDecorator extends TreeDecorator {
         BuiltInRegistries.BLOCK.byNameCodec().fieldOf("branch_block").forGetter(d -> d.branchBlock),
         BuiltInRegistries.BLOCK.byNameCodec().fieldOf("log_block").forGetter(d -> d.logBlock),
         ExtraCodecs.POSITIVE_INT.fieldOf("top_offset").forGetter(d -> d.topOffset),
-        BlockStateProvider.CODEC.optionalFieldOf("leaves_provider").forGetter(d -> d.leavesProvider)
+        BlockStateProvider.DIRECT_CODEC.optionalFieldOf("leaves_provider").forGetter(d -> d.leavesProvider)
     ).apply(i, GroupBranchDecorator::new));
 
     public static final TreeDecoratorType<GroupBranchDecorator> TYPE = new TreeDecoratorType<>(CODEC);

@@ -28,7 +28,7 @@ public class RUFarmlandBlock extends FarmlandBlock {
     private final ResourceKey<Block> baseBlock;
     
     public RUFarmlandBlock(ResourceKey<Block> baseBlock, Properties properties) {
-        super(properties);
+        super(net.minecraft.world.level.block.Blocks.DIRT, properties);
         this.baseBlock = baseBlock;
         this.registerDefaultState(this.stateDefinition.any().setValue(MOISTURE, 0));
     }
@@ -69,12 +69,17 @@ public class RUFarmlandBlock extends FarmlandBlock {
             && entity instanceof LivingEntity
             && (entity instanceof Player || serverLevel.getGameRules().get(GameRules.MOB_GRIEFING))
             && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512F) {
-            turnToDirt(entity, state, level, pos);
+            turnToDirt(this.getBaseBlock(level), entity, state, level, pos);
         }
         
         super.fallOn(level, state, pos, entity, fallDistance);
     }
         
+    @Override
+    public void turnToBaseBlock(Entity entity, BlockState state, Level level, BlockPos pos) {
+        turnToDirt(this.getBaseBlock(level), entity, state, level, pos);
+    }
+
     public static void turnToDirt(BlockState baseBlock, Entity sourceEntity, BlockState state, Level level, BlockPos pos) {
         BlockState newState = pushEntitiesUp(state, baseBlock, level, pos);
         level.setBlockAndUpdate(pos, newState);

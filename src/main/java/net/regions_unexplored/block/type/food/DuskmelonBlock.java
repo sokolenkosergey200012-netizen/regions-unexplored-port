@@ -76,6 +76,7 @@ public class DuskmelonBlock extends VegetationBlock implements BonemealableBlock
             Block.dropFromBlockInteractLootTable(
                 serverLevel,
                 RULootTables.HARVEST_DUSKMELON,
+                pos,
                 state,
                 level.getBlockEntity(pos),
                 null,

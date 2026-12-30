@@ -7,11 +7,11 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 
 public class GiantBioshroomConfiguration implements FeatureConfiguration {
     public static final Codec<GiantBioshroomConfiguration> CODEC = RecordCodecBuilder.create((codec) -> {
-        return codec.group(BlockStateProvider.CODEC.fieldOf("stem_provider").forGetter((MushroomStemBlock) -> {
+        return codec.group(BlockStateProvider.DIRECT_CODEC.fieldOf("stem_provider").forGetter((MushroomStemBlock) -> {
             return MushroomStemBlock.stemProvider;
-        }), BlockStateProvider.CODEC.fieldOf("cap_provider").forGetter((CapBlock) -> {
+        }), BlockStateProvider.DIRECT_CODEC.fieldOf("cap_provider").forGetter((CapBlock) -> {
             return CapBlock.capProvider;
-        }), BlockStateProvider.CODEC.fieldOf("glow_block_provider").forGetter((GlowingBlock) -> {
+        }), BlockStateProvider.DIRECT_CODEC.fieldOf("glow_block_provider").forGetter((GlowingBlock) -> {
             return GlowingBlock.glowBlockProvider;
         }), Codec.INT.fieldOf("minimum_size").forGetter((minimumSize) -> {
             return minimumSize.minimumSize;

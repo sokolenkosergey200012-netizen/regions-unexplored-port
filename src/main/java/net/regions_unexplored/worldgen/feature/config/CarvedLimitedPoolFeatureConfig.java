@@ -14,7 +14,7 @@ public record CarvedLimitedPoolFeatureConfig(int depth, IntProvider slopeDepth, 
         IntProviders.codec(0, 16).fieldOf("slope_depth").forGetter(placer -> placer.slopeDepth),
         BlockPredicate.CODEC.fieldOf("pool_allowed").forGetter(placer -> placer.pool),
         BlockPredicate.CODEC.fieldOf("wall_allowed").forGetter(placer -> placer.wall),
-        BlockStateProvider.CODEC.fieldOf("slope").forGetter(CarvedLimitedPoolFeatureConfig::slope),
-        BlockStateProvider.CODEC.fieldOf("slopeTop").forGetter(CarvedLimitedPoolFeatureConfig::slopeTop)
+        BlockStateProvider.DIRECT_CODEC.fieldOf("slope").forGetter(CarvedLimitedPoolFeatureConfig::slope),
+        BlockStateProvider.DIRECT_CODEC.fieldOf("slopeTop").forGetter(CarvedLimitedPoolFeatureConfig::slopeTop)
     ).apply(builder, CarvedLimitedPoolFeatureConfig::new));
 }

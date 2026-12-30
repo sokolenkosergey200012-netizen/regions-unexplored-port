@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 
 public class SmallBushConfiguration implements FeatureConfiguration {
     public static final Codec<SmallBushConfiguration> CODEC = RecordCodecBuilder.create((p_225468_) -> {
-        return p_225468_.group(BlockStateProvider.CODEC.fieldOf("foliage_provider").forGetter((leavesBlock) -> {
+        return p_225468_.group(BlockStateProvider.DIRECT_CODEC.fieldOf("foliage_provider").forGetter((leavesBlock) -> {
             return leavesBlock.foliageProvider;
         })).apply(p_225468_, SmallBushConfiguration::new);
     });

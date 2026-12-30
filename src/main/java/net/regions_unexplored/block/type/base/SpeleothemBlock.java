@@ -184,7 +184,7 @@ public class SpeleothemBlock extends Block implements SimpleWaterloggedBlock, Fa
 			BlockPos blockPos = blockHit.getBlockPos();
 			if (level instanceof ServerLevel serverLevel
 				&& projectile.mayInteract(serverLevel, blockPos)
-				&& projectile.mayBreak(serverLevel)
+				&& projectile.mayBreak(serverLevel, blockPos)
 				&& projectile instanceof ThrownTrident
 				&& projectile.getDeltaMovement().length() > 0.6) {
 				level.destroyBlock(blockPos, true);
